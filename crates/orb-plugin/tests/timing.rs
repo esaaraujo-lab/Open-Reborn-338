@@ -74,6 +74,41 @@ fn the_latency_is_one_block_at_44100_and_more_when_resampled() {
 }
 
 #[test]
+fn mastering_on_adds_the_limiter_latency_to_the_report() {
+    // deenbee/Danubio concept: every path's delay is reported where they
+    // join. The mastering limiter adds 71 engine samples.
+    let p = with_song("full_mix");
+    let mut core = activate(&p, 44_100);
+    assert_eq!(core.latency(), 64);
+    host(
+        &p,
+        &mut core,
+        4_096,
+        512,
+        &[Change {
+            at: 0,
+            id: "mb0",
+            value: 127,
+        }],
+    );
+    assert_eq!(core.latency(), 64 + 71);
+    let mut core = activate(&p, 48_000);
+    host(
+        &p,
+        &mut core,
+        4_096,
+        512,
+        &[Change {
+            at: 0,
+            id: "mb0",
+            value: 127,
+        }],
+    );
+    // 105 resampler + ceil(71 * 48000 / 44100) = 105 + 78
+    assert_eq!(core.latency(), 183);
+}
+
+#[test]
 fn buffer_sizes_give_the_same_output_at_44100() {
     let want = run(44_100, 512, &CHANGES);
     assert!(peak(&want) > 0.05, "the song plays");

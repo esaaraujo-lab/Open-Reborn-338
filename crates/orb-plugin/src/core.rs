@@ -1776,12 +1776,21 @@ impl Core {
         self.rate
     }
 
-    /// The latency the plugin reports, in host frames.
+    /// The latency the plugin reports, in host frames: the block/resampler
+    /// delay plus the mastering bus's limiter latency (71 engine samples
+    /// when the bus and limiter are on, scaled to the host rate, rounded
+    /// up so the report is never shorter than the delay). Reporting every
+    /// path's delay where they join is the concept from deenbee's
+    /// OpenRB-338 Master Rack (Danubio, GPL-3.0); the dynamic report to
+    /// the host lives in `OrbPlugin::process_host`.
     pub fn latency(&self) -> u32 {
-        match &self.out {
+        let base = match &self.out {
             Out::Direct { .. } => BLOCK as u32,
             Out::Resampled(r) => r.latency(),
-        }
+        };
+        let mastering = self.engine.audio.newest().frame.mastering_latency() as u64;
+        let scaled = (mastering * u64::from(self.rate)).div_ceil(u64::from(ENGINE_RATE));
+        base + scaled as u32
     }
 
     /// The callback side of the player (for tests and diagnostics).

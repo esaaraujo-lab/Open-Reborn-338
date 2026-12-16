@@ -336,7 +336,10 @@ club/streaming ceilings, with per-machine and per-voice (808/909) strips. Preset
 a live GitHub index, so a new preset appears in the apps without updating the program;
 the chosen preset is saved inside the `.rbs` (extra chunk stock ReBirth ignores), so the
 song carries its mastered sound with it. Songs saved before mastering open exactly as
-before, mastering off.
+before, mastering off. In the VST3 plugins the limiter's 71-sample latency is reported
+to the host dynamically (toggling mastering re-reports it, so the DAW's delay
+compensation stays aligned) — the latency-where-paths-join concept from deenbee's
+OpenRB-338 Master Rack (Danubio, GPL-3.0).
 
 ## 11. This manual
 

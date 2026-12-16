@@ -78,6 +78,11 @@ pub struct OrbPlugin {
     /// longer trusted, so every call is silence until the host reactivates
     /// the instance ([`OrbPlugin::activate_guarded`] clears it).
     faulted: bool,
+    /// The latency last reported to the host, in host frames (`None` before
+    /// the first activation). When the mastering bus toggles, the core's
+    /// latency changes and `process_host` reports the new value, which
+    /// nice-plug turns into `restartComponent(kLatencyChanged)`.
+    reported_latency: Option<u32>,
     /// The host's MIDI messages of one call ([`MAX_EVENTS`] reserved).
     events: Vec<HostEvent>,
     /// The live MIDI output's due events of one call, reused
@@ -126,6 +131,7 @@ impl Default for OrbPlugin {
             params: params_on_big_stack(None),
             core: None,
             faulted: false,
+            reported_latency: None,
             events: Vec::with_capacity(MAX_EVENTS),
             out_events: Vec::with_capacity(1024),
         }
@@ -205,6 +211,7 @@ impl OrbPlugin {
             params: params_on_big_stack(Some(kind)),
             core: None,
             faulted: false,
+            reported_latency: None,
             events: Vec::with_capacity(MAX_EVENTS),
             out_events: Vec::with_capacity(1024),
         }
@@ -304,6 +311,13 @@ impl OrbPlugin {
             self.send_midi_out(context, call_start, call_len);
             status
         });
+        if let Some(core) = &self.core {
+            let latency = core.latency();
+            if self.reported_latency != Some(latency) {
+                self.reported_latency = Some(latency);
+                context.set_latency_samples(latency);
+            }
+        }
         match status {
             Some(status) => status,
             None => {
@@ -326,6 +340,7 @@ impl OrbPlugin {
         self.core = None;
         let core = instance::core(&self.params, rate);
         let latency = core.latency();
+        self.reported_latency = Some(latency);
         self.core = Some(core);
         latency
     }

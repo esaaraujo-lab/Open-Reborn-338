@@ -1761,12 +1761,11 @@ impl MasterBus {
     /// The audio latency the bus adds, in samples: the limiter's lookahead
     /// (65) plus the true-peak detector's group delay (~6), when the bus is on
     /// and the limiter is not bypassed; 0 otherwise (every other block is
-    /// zero-latency). FOLLOW-UP: the plugin does not report this yet — it
-    /// reports a fixed 64 frames (`orb-plugin/src/core.rs::latency`, set once
-    /// at activation), so a bus that is on plays 71 samples late against the
-    /// host's compensation. Reporting it needs a dynamic latency path
-    /// (`restartComponent(kLatencyChanged)` when the bus toggles), which the
-    /// plugin does not have.
+    /// zero-latency). The plugin reports it dynamically: `Core::latency`
+    /// adds it (scaled to the host rate) and `process_host` re-reports on
+    /// change, which nice-plug turns into
+    /// `restartComponent(kLatencyChanged)` — the latency-where-paths-join
+    /// concept from deenbee's OpenRB-338 Master Rack (Danubio, GPL-3.0).
     pub fn latency_samples(&self, s: &MasterBusSettings) -> usize {
         if s.enabled && !s.lim_bypass {
             LIMITER_LATENCY
