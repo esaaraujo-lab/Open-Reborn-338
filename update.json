@@ -5,22 +5,34 @@
  "notes_en": "In this version: export carries each machine with its own mod kit (different 808 and 909 kits) and the chosen mastering; controllers recognized directly on Windows and in the VST singles; a fresh single plays only its own machine.",
  "platforms": {
   "macos-aarch64": {
-   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1459/OpenRB-338-2026.1219.1459-universal-apple-darwin.dmg"
+   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1459/OpenRB-338-2026.1219.1459-universal-apple-darwin.dmg",
+   "sha256": "3ebd10325cc3c38612b7ded076965014a17ad8d2a145bcd5f11dca9e8f0f1274",
+   "size": 355824554
   },
   "macos-x86_64": {
-   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1459/OpenRB-338-2026.1219.1459-universal-apple-darwin.dmg"
+   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1459/OpenRB-338-2026.1219.1459-universal-apple-darwin.dmg",
+   "sha256": "3ebd10325cc3c38612b7ded076965014a17ad8d2a145bcd5f11dca9e8f0f1274",
+   "size": 355824554
   },
   "windows-x86_64": {
-   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1459/OpenRB-338-2026.1219.1459-universal-setup.exe"
+   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1459/OpenRB-338-2026.1219.1459-universal-setup.exe",
+   "sha256": "258a7a42ae55f1f049be9c7d1bc188044a61cec67e05faafff0915fbb21b219a",
+   "size": 298288370
   },
   "windows-aarch64": {
-   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1459/OpenRB-338-2026.1219.1459-universal-setup.exe"
+   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1459/OpenRB-338-2026.1219.1459-universal-setup.exe",
+   "sha256": "258a7a42ae55f1f049be9c7d1bc188044a61cec67e05faafff0915fbb21b219a",
+   "size": 298288370
   },
   "linux-x86_64": {
-   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1459/OpenRB-338-2026.1219.1459-universal-linux.sh"
+   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1459/OpenRB-338-2026.1219.1459-universal-linux.sh",
+   "sha256": "29bcdc6a20f0c9461ded5e75a80b489fabc06bb8b4521ced3a95a048e7949591",
+   "size": 97944593
   },
   "linux-aarch64": {
-   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1459/OpenRB-338-2026.1219.1459-universal-linux.sh"
+   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1459/OpenRB-338-2026.1219.1459-universal-linux.sh",
+   "sha256": "29bcdc6a20f0c9461ded5e75a80b489fabc06bb8b4521ced3a95a048e7949591",
+   "size": 97944593
   }
  }
 }

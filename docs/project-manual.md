@@ -108,15 +108,34 @@ plugin without Save).
 ### Standalone (macOS / Windows / Linux)
 The full rack, three skins, catalog browsing, MIDI Clock master/slave, Standard MIDI
 Mapping, MIDI Learn, live playing. This is where keyboards and controllers connect.
-**Desktop self-update:** on startup it checks `update.json` at the root of
-this repository (jsDelivr, raw fallback, with retries); when a version
-newer than the build's (`YYYY.MMDD.HHMM`) exists, a centered "Update
-available" prompt (PT/EN by device language) offers the platform
-installer's download — universal DMG on macOS, universal setup.exe on
-Windows (x64+arm64, installs the PC's build), universal file on Linux
-(both AppImages, runs the machine's one). Nothing installs by itself; songs and settings stay. The release
-phase regenerates the manifest with `scripts/update-manifest.sh
-v<version>` and commits it; with no published release, no prompt appears.
+**Desktop self-update (complete package, 2026-12-18):** on startup,
+every 6 h of session and 30 min after a check that failed on the
+network, it checks `update.json` at the root of this repository
+(jsDelivr, raw fallback, with retries); when a version newer than the
+build's (`YYYY.MMDD.HHMM`) exists, a centered "Update available" prompt
+(PT/EN by device language) appears. "Later" silences that version for
+the session (a still newer one prompts again). "Download now" downloads
+the platform's complete universal package **inside the app** — universal
+DMG on macOS, universal setup.exe on Windows (x64+arm64, installs the
+PC's build), universal file on Linux (both AppImages, runs the
+machine's one) — into Downloads, with a progress bar (MB/total),
+Cancel, retries on the same URL, and SHA-256 + size verification
+against the manifest before any install: a wrong hash deletes the file
+and warns; if the server sends more bytes than the manifest size, the
+download aborts and deletes the partial file. At install time the
+file in Downloads is re-checked (size + SHA-256): if it changed since
+the download, it is deleted and nothing is launched. A manifest without `sha256` never launches an installer by
+itself: the prompt explains and offers opening the download in the
+browser. Once downloaded and verified, installing is a separate click:
+Windows runs the setup and closes the app, Linux chmod +x and runs the
+.sh (extracts and opens the new version) and closes the old one — on
+both, a song with unsaved changes goes through Save / Discard / Cancel
+first; from Live PA the click asks to go back to the studio, where that
+closing happens. macOS opens the downloaded DMG and the app stays open
+for the drag. Nothing downloads or installs by itself; songs and
+settings stay. The release phase regenerates the manifest with
+`scripts/update-manifest.sh v<version>` (sha256/size read from the
+release) and commits it; with no published release, no prompt appears.
 The web app has no prompt (it is always the served version) and neither
 does the plugin (the host/standalone updates it).
 **Windows:** the executable needs no Visual C++ Redistributable
@@ -239,12 +258,16 @@ until the sound changes. Every secondary window (collection,
 Mastering, MIDI, download by style, editors, plugin) stays centered
 and contained on screen, portrait or landscape, with or without a
 style filter: wide content wraps, never pushes the window off-screen
-cutting names. **Auto-update:** on startup the APK checks
+cutting names. **Auto-update:** on startup, every 6 h of session and
+30 min after a check that failed on the network, the APK checks
 `android/update.json` (jsDelivr, raw fallback); a newer version shows
-an update prompt and downloads the latest APK (the `apk-latest`
-release) installing over the current one. The signing key is always
-the same (CI secret, never regenerated), so updates keep songs and
-settings.
+an update prompt and the button opens the latest APK (the `apk-latest`
+release) for the system installer to confirm over the current one.
+Downloading the APK inside the app and handing the file to the
+installer needs a FileProvider + ACTION_VIEW with a content URI on the
+APK side (declared pending 2026-12-18; the current hook only opens
+URLs). The signing key is always the same (CI secret, never
+regenerated), so updates keep songs and settings.
 
 ### VST3 suite
 Five plugins from one installer: the full rack and four focused singles (303, 808, 909,
