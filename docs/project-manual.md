@@ -76,7 +76,13 @@ floating overlays: they never move or resize the skin.
 - File > Info edits title, text, web page and copyright. Pattern commands (cut/copy/paste/
   duplicate, one undo level) live in the Edit menu. The computer keyboard plays and programs
   (Help > Keyboard Shortcuts).
-- Audio export: loop to WAV, FLAC or Ogg Vorbis. No AIFF export.
+- Audio export: loop to WAV, FLAC or Ogg Vorbis. No AIFF export. Exporting
+  renders what plays (desktop, APK and web): with one mod kit on the 808 and
+  another on the 909, the file carries each kit's half, mastered per voice —
+  never a single mod on both machines — and comes out with the chosen
+  mastering (style + rack + character, machine/voice strips and bitcrusher),
+  never unmastered. In the VST3, the DAW bounce already renders the live
+  engine with the same composed kits and the same chain.
 
 ## 4. The apps
 
@@ -319,6 +325,18 @@ Shared behaviour across plugin, standalone and Live PA, where it fits each app:
   DAW automates them like any other knob; parameter IDs are append-only.
 - **Clock**: standalone and Live PA follow or send MIDI Clock; two instances sync over
   MIDI, and Live PA's two instances are locked internally.
+- **Ports**: controllers are recognized directly on every platform, Windows included —
+  with "All ports" (the default) every real input port opens and a plugged-in keyboard or
+  controller plays at once, hot-plug included; no loopback driver is needed for hardware.
+  The virtual "Reborn 338 Virtual In/Out" ports exist only on macOS/Linux, as the
+  fallback when no real port is present (software-to-software routing); on Windows that
+  routing still needs a loopback driver such as loopMIDI, chosen by name in Options >
+  MIDI, and the clock master sends nowhere until a real output port is chosen there.
+  A saved port that is absent or renamed falls back to all real ports on Windows (the
+  explicit choice stays explicit on macOS/Linux); several ports sharing one name — common
+  on Windows — all open, told apart by a ` (2)`, ` (3)` label suffix, in the standalone
+  and Live PA alike. A chosen clock output that appears later opens on the re-scan, and
+  one that disappears is dropped and retried.
 
 ### Controllers: library, scanner and map generator
 
