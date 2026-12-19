@@ -1,38 +1,38 @@
 {
- "version": "2026.1219.1459",
- "tag": "v2026.1219.1459",
- "notes_pt": "Nesta versão: exportar leva cada máquina com seu kit de mod (808 e 909 diferentes) e a masterização escolhida; controladora reconhecida direto no Windows e nos singles VST; single novo toca só a sua máquina.",
- "notes_en": "In this version: export carries each machine with its own mod kit (different 808 and 909 kits) and the chosen mastering; controllers recognized directly on Windows and in the VST singles; a fresh single plays only its own machine.",
+ "version": "2026.1219.1806",
+ "tag": "v2026.1219.1806",
+ "notes_pt": "Nesta versão: ao abrir, o app encontra a versão nova, baixa o pacote completo, confere e instala a atualização por um clique; controladora reconhecida direto no Windows, sem porta virtual.",
+ "notes_en": "In this version: on opening, the app finds the new version, downloads the complete package, verifies it and installs the update in one click; controllers recognized directly on Windows, no virtual port.",
  "platforms": {
   "macos-aarch64": {
-   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1459/OpenRB-338-2026.1219.1459-universal-apple-darwin.dmg",
-   "sha256": "3ebd10325cc3c38612b7ded076965014a17ad8d2a145bcd5f11dca9e8f0f1274",
-   "size": 355824554
+   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1806/OpenRB-338-2026.1219.1806-universal-apple-darwin.dmg",
+   "sha256": "3de1e9fbe8ece0d1d4165ff92969e82a44b08a4bf47c30544fc859f3579c9553",
+   "size": 356190181
   },
   "macos-x86_64": {
-   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1459/OpenRB-338-2026.1219.1459-universal-apple-darwin.dmg",
-   "sha256": "3ebd10325cc3c38612b7ded076965014a17ad8d2a145bcd5f11dca9e8f0f1274",
-   "size": 355824554
+   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1806/OpenRB-338-2026.1219.1806-universal-apple-darwin.dmg",
+   "sha256": "3de1e9fbe8ece0d1d4165ff92969e82a44b08a4bf47c30544fc859f3579c9553",
+   "size": 356190181
   },
   "windows-x86_64": {
-   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1459/OpenRB-338-2026.1219.1459-universal-setup.exe",
-   "sha256": "258a7a42ae55f1f049be9c7d1bc188044a61cec67e05faafff0915fbb21b219a",
-   "size": 298288370
+   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1806/OpenRB-338-2026.1219.1806-universal-setup.exe",
+   "sha256": "e347f18eacf79620059fe88df0b44f25607a0cdbe46a01c8a03fbd53eb1d641d",
+   "size": 298598689
   },
   "windows-aarch64": {
-   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1459/OpenRB-338-2026.1219.1459-universal-setup.exe",
-   "sha256": "258a7a42ae55f1f049be9c7d1bc188044a61cec67e05faafff0915fbb21b219a",
-   "size": 298288370
+   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1806/OpenRB-338-2026.1219.1806-universal-setup.exe",
+   "sha256": "e347f18eacf79620059fe88df0b44f25607a0cdbe46a01c8a03fbd53eb1d641d",
+   "size": 298598689
   },
   "linux-x86_64": {
-   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1459/OpenRB-338-2026.1219.1459-universal-linux.sh",
-   "sha256": "29bcdc6a20f0c9461ded5e75a80b489fabc06bb8b4521ced3a95a048e7949591",
-   "size": 97944593
+   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1806/OpenRB-338-2026.1219.1806-universal-linux.sh",
+   "sha256": "1edddcd509bb5005e34d557384ecf62f6140416972b552c08db68d1d6382627f",
+   "size": 98011444
   },
   "linux-aarch64": {
-   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1459/OpenRB-338-2026.1219.1459-universal-linux.sh",
-   "sha256": "29bcdc6a20f0c9461ded5e75a80b489fabc06bb8b4521ced3a95a048e7949591",
-   "size": 97944593
+   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1219.1806/OpenRB-338-2026.1219.1806-universal-linux.sh",
+   "sha256": "1edddcd509bb5005e34d557384ecf62f6140416972b552c08db68d1d6382627f",
+   "size": 98011444
   }
  }
 }
