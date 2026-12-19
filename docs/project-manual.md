@@ -76,7 +76,13 @@ floating overlays: they never move or resize the skin.
 - File > Info edits title, text, web page and copyright. Pattern commands (cut/copy/paste/
   duplicate, one undo level) live in the Edit menu. The computer keyboard plays and programs
   (Help > Keyboard Shortcuts).
-- Audio export: loop to WAV, FLAC or Ogg Vorbis. No AIFF export.
+- Audio export: loop to WAV, FLAC or Ogg Vorbis. No AIFF export. Exporting
+  renders what plays (desktop, APK and web): with one mod kit on the 808 and
+  another on the 909, the file carries each kit's half, mastered per voice —
+  never a single mod on both machines — and comes out with the chosen
+  mastering (style + rack + character, machine/voice strips and bitcrusher),
+  never unmastered. In the VST3, the DAW bounce already renders the live
+  engine with the same composed kits and the same chain.
 
 ## 4. The apps
 
