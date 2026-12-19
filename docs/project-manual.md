@@ -115,7 +115,10 @@ PC's build), universal file on Linux (both AppImages, runs the
 machine's one) — into Downloads, with a progress bar (MB/total),
 Cancel, retries on the same URL, and SHA-256 + size verification
 against the manifest before any install: a wrong hash deletes the file
-and warns. A manifest without `sha256` never launches an installer by
+and warns; if the server sends more bytes than the manifest size, the
+download aborts and deletes the partial file. At install time the
+file in Downloads is re-checked (size + SHA-256): if it changed since
+the download, it is deleted and nothing is launched. A manifest without `sha256` never launches an installer by
 itself: the prompt explains and offers opening the download in the
 browser. Once downloaded and verified, installing is a separate click:
 Windows runs the setup and closes the app, Linux chmod +x and runs the
