@@ -5,22 +5,34 @@
  "notes_en": "In this version: one universal installer per system (universal DMG, universal Windows setup x64/ARM64, universal Linux file), 13-asset release; web radio advances to the next track even with the window in the background. Android APK 2.0.23 at apk-latest, same signature.",
  "platforms": {
   "macos-aarch64": {
-   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1218.1840/OpenRB-338-2026.1218.1840-universal-apple-darwin.dmg"
+   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1218.1840/OpenRB-338-2026.1218.1840-universal-apple-darwin.dmg",
+   "sha256": "0262cdfa4f93438176d054588af7e7c89a7f347bb7e7088ad5a9cfe398739f84",
+   "size": 355830925
   },
   "macos-x86_64": {
-   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1218.1840/OpenRB-338-2026.1218.1840-universal-apple-darwin.dmg"
+   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1218.1840/OpenRB-338-2026.1218.1840-universal-apple-darwin.dmg",
+   "sha256": "0262cdfa4f93438176d054588af7e7c89a7f347bb7e7088ad5a9cfe398739f84",
+   "size": 355830925
   },
   "windows-x86_64": {
-   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1218.1840/OpenRB-338-2026.1218.1840-universal-setup.exe"
+   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1218.1840/OpenRB-338-2026.1218.1840-universal-setup.exe",
+   "sha256": "1640368fed9d88ebd8f9aa2e44d12b2ada3bc77c4b3bb0c09b5e733cd6b38599",
+   "size": 298327442
   },
   "windows-aarch64": {
-   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1218.1840/OpenRB-338-2026.1218.1840-universal-setup.exe"
+   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1218.1840/OpenRB-338-2026.1218.1840-universal-setup.exe",
+   "sha256": "1640368fed9d88ebd8f9aa2e44d12b2ada3bc77c4b3bb0c09b5e733cd6b38599",
+   "size": 298327442
   },
   "linux-x86_64": {
-   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1218.1840/OpenRB-338-2026.1218.1840-universal-linux.sh"
+   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1218.1840/OpenRB-338-2026.1218.1840-universal-linux.sh",
+   "sha256": "0eb01cd78bad7f6e832c419bbb9d21c4d153864a9e53f9603d99d08df42f22dc",
+   "size": 97931176
   },
   "linux-aarch64": {
-   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1218.1840/OpenRB-338-2026.1218.1840-universal-linux.sh"
+   "url": "https://github.com/esaaraujo-lab/Open-Reborn-338/releases/download/v2026.1218.1840/OpenRB-338-2026.1218.1840-universal-linux.sh",
+   "sha256": "0eb01cd78bad7f6e832c419bbb9d21c4d153864a9e53f9603d99d08df42f22dc",
+   "size": 97931176
   }
  }
 }
