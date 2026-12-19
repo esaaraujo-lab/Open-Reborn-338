@@ -99,9 +99,12 @@ the defaults of the three shifted fields are [G]. On the test machine the MIDI s
   500 ms after the last clock activity (task-195). `ClockMaster` is the master: it emits the
   pulses and transport from the engine's own tempo. While the clock is followed the tempo knob
   locks (`Link::push` drops the panel's tempo message); the Sync LED lights while sync is on.
-  With no port chosen the runtime prefers the first real input port and only creates the
-  virtual one when there is none; it re-scans each tick, so a plugged-in keyboard is picked up
-  and a disappearing port falls back without hanging (task-195).
+  With no port chosen the runtime opens every real input port and only creates the
+  virtual one when there is none and the platform supports virtual ports (macOS/Linux);
+  a saved port name that is not present falls back to all real ports, and on Windows —
+  no virtual ports — an empty list opens nothing and reports no error. It re-scans each
+  tick, so a plugged-in keyboard is picked up and a disappearing port falls back without
+  hanging (task-195).
 - **Not mapped yet.** The Program Synth notes (step programming;
   `docs/standard_midi_mapping.md` section 7): task-189.
 - **Differences from the original**: `docs/standard_midi_mapping.md` section 10.

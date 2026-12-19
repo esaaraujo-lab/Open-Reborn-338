@@ -26,6 +26,15 @@ use midir::{MidiInput, MidiInputConnection, MidiOutput, MidiOutputConnection};
 #[cfg(any(target_os = "macos", target_os = "linux"))]
 use midir::ext::{VirtualInput, VirtualOutput};
 
+/// Whether this platform can create virtual MIDI ports (macOS CoreMIDI and
+/// Linux ALSA can; Windows WinMM cannot). Physical controllers are opened
+/// directly by name on every platform, Windows included — a virtual port
+/// is only the fallback for software-to-software routing (a DAW sending
+/// into the app), never a requirement for a plugged-in controller. On a
+/// platform without virtual ports the runtime must not try to create one:
+/// it opens the real ports that exist and keeps re-scanning for hot-plug.
+pub const VIRTUAL_PORTS_SUPPORTED: bool = cfg!(any(target_os = "macos", target_os = "linux"));
+
 /// One received MIDI packet: midir's timestamp (microseconds since the connection opened) and the
 /// raw bytes of the message (a status byte and its data, a system real-time byte, or a system
 /// exclusive dump — exactly what [`crate::midi::Parser`] takes).

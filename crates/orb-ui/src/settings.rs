@@ -438,8 +438,10 @@ impl LearnedSettings {
 /// and Sync to MIDI Clock are off by default (`docs/midi.md` §2).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct MidiSettings {
-    /// The input port name to open (`None`: a virtual port the app creates, "Reborn 338 Virtual
-    /// In" on macOS/Linux; on Windows choose a loopback port such as loopMIDI).
+    /// The input port name to open alone (`None`: every real port the system lists, on every
+    /// platform — a plugged-in controller plays at once, Windows included; the virtual port
+    /// "Reborn 338 Virtual In" is only the no-real-port fallback on macOS/Linux). A saved name
+    /// that is not present falls back to all real ports instead of opening nothing.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub input_port: Option<String>,
     /// Whether the engine follows an external MIDI Clock (the slave): the tempo knob locks and
@@ -455,7 +457,8 @@ pub struct MidiSettings {
     /// Whether the app emits MIDI Clock (the master): other instances follow this one's tempo.
     pub send_clock: bool,
     /// The output port name for the master clock (`None`: a virtual port "Reborn 338 Virtual
-    /// Out").
+    /// Out" on macOS/Linux; on Windows, which has no virtual ports, no output until a real
+    /// port is chosen).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub output_port: Option<String>,
     /// The learned map (D5/D6): the `[midi.learn]` table. Empty by default.

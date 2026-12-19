@@ -306,8 +306,15 @@ fn ports_ui(
         }
     }
     ui.label("Output (clock master)");
+    // Windows has no virtual ports: with no port chosen the clock
+    // master sends nowhere until a real port is picked below.
+    let no_output_label = if orb_player::midi_io::VIRTUAL_PORTS_SUPPORTED {
+        "Virtual Out"
+    } else {
+        "No output (choose a port below)"
+    };
     if ui
-        .radio(settings.output_port.is_none(), "Virtual Out")
+        .radio(settings.output_port.is_none(), no_output_label)
         .clicked()
     {
         settings.output_port = None;

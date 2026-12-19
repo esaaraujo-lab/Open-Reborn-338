@@ -18,7 +18,7 @@ use orb_player::live::{
     LiveRig, SourceConfig, SourceRole, compute_leds,
 };
 use orb_player::midi::ClockMaster;
-use orb_player::midi_io::{MidiInputPort, MidiOutputPort};
+use orb_player::midi_io::{MidiInputPort, MidiOutputPort, VIRTUAL_PORTS_SUPPORTED};
 use orb_player::{Command, Snapshot};
 
 use crate::model::Panel;
@@ -109,6 +109,28 @@ impl Default for MidiRuntime {
     }
 }
 
+/// Which input ports to open, given the saved choice, the ports the
+/// system lists now and whether virtual ports exist on this platform.
+///
+/// Direct recognition first, on every platform: a chosen port that is
+/// present opens alone; otherwise every real port opens, so a plugged-in
+/// controller plays at once — including when the saved choice names a
+/// port from another machine (a settings file carried from macOS, say),
+/// which used to fall through to the virtual port and, on Windows, to
+/// the "virtual MIDI input ports are not supported" error instead of
+/// opening the controller that was right there. The virtual port is
+/// only the no-real-port fallback, and only where the platform can
+/// create one; without it the wanted set is empty and the periodic
+/// re-scan picks a controller up when it is plugged in.
+fn wanted_inputs(chosen: Option<&str>, listed: &[String], virtual_supported: bool) -> Vec<String> {
+    match chosen {
+        Some(name) if listed.iter().any(|n| n == name) => vec![name.to_string()],
+        _ if !listed.is_empty() => listed.to_vec(),
+        _ if virtual_supported => vec![VIRTUAL_IN.to_string()],
+        _ => Vec::new(),
+    }
+}
+
 impl MidiRuntime {
     pub fn new() -> Self {
         Self::default()
@@ -158,12 +180,11 @@ impl MidiRuntime {
         }
         self.last_rescan = Some(Instant::now());
         let listed = MidiInputPort::list();
-        let wanted: Vec<String> = match &self.chosen_input {
-            Some(name) if listed.contains(name) => vec![name.clone()],
-            Some(_) => vec![VIRTUAL_IN.to_string()],
-            None if listed.is_empty() => vec![VIRTUAL_IN.to_string()],
-            None => listed,
-        };
+        let wanted = wanted_inputs(
+            self.chosen_input.as_deref(),
+            &listed,
+            VIRTUAL_PORTS_SUPPORTED,
+        );
         let mut i = 0;
         while i < self.inputs.len() {
             if wanted.contains(&self.inputs[i].0) {
@@ -227,6 +248,11 @@ impl MidiRuntime {
         self.rig.set_clock_enabled(s.sync_to_clock);
         self.send_clock = s.send_clock;
         match (s.send_clock, self.output.is_some()) {
+            // No virtual output on this platform (Windows) and no real
+            // port chosen: the clock master simply has nowhere to send
+            // yet. That is not an error — picking a port in Options >
+            // MIDI opens it on the next configure.
+            (true, false) if s.output_port.is_none() && !VIRTUAL_PORTS_SUPPORTED => {}
             (true, false) => match MidiOutputPort::open(s.output_port.as_deref(), VIRTUAL_OUT) {
                 Ok(p) => self.output = Some(p),
                 Err(e) => self.report(format!("MIDI output: {e}")),
@@ -711,6 +737,40 @@ impl crate::app::App {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn names(list: &[&str]) -> Vec<String> {
+        list.iter().map(|s| s.to_string()).collect()
+    }
+
+    #[test]
+    fn wanted_inputs_opens_real_ports_directly_on_windows() {
+        let listed = names(&["MiniLab 3", "BCD3000"]);
+        // All ports (the default): every real port opens, no virtual.
+        assert_eq!(wanted_inputs(None, &listed, false), listed);
+        // A saved choice from another machine must not hide the
+        // controller that is plugged in: fall back to all real ports.
+        assert_eq!(
+            wanted_inputs(Some("Reborn 338 Virtual In"), &listed, false),
+            listed
+        );
+        // A chosen port that is present opens alone.
+        assert_eq!(
+            wanted_inputs(Some("BCD3000"), &listed, false),
+            names(&["BCD3000"])
+        );
+        // Nothing plugged in and no virtual ports: open nothing and
+        // report nothing; the re-scan picks a controller up on plug-in.
+        assert!(wanted_inputs(None, &[], false).is_empty());
+        assert!(wanted_inputs(Some("MiniLab 3"), &[], false).is_empty());
+    }
+
+    #[test]
+    fn wanted_inputs_keeps_the_virtual_fallback_where_supported() {
+        let listed = names(&["MiniLab 3"]);
+        assert_eq!(wanted_inputs(None, &listed, true), listed);
+        assert_eq!(wanted_inputs(None, &[], true), names(&[VIRTUAL_IN]));
+        assert_eq!(wanted_inputs(Some("Gone"), &[], true), names(&[VIRTUAL_IN]));
+    }
 
     #[test]
     fn standalone_keyboard_transposes_and_hits_over_the_pattern() {

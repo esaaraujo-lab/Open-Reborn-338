@@ -296,6 +296,13 @@ Shared behaviour across plugin, standalone and Live PA, where it fits each app:
   DAW automates them like any other knob; parameter IDs are append-only.
 - **Clock**: standalone and Live PA follow or send MIDI Clock; two instances sync over
   MIDI, and Live PA's two instances are locked internally.
+- **Ports**: controllers are recognized directly on every platform, Windows included —
+  with "All ports" (the default) every real input port opens and a plugged-in keyboard or
+  controller plays at once, hot-plug included; no loopback driver is needed for hardware.
+  The virtual "Reborn 338 Virtual In/Out" ports exist only on macOS/Linux, as the
+  fallback when no real port is present (software-to-software routing); on Windows that
+  routing still needs a loopback driver such as loopMIDI, chosen by name in Options >
+  MIDI, and the clock master sends nowhere until a real output port is chosen there.
 
 ### Controllers: library, scanner and map generator
 
