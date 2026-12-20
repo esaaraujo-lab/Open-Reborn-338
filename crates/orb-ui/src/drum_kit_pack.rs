@@ -79,7 +79,7 @@ pub fn checked_sample(slot: &PackSlot, bytes: &[u8]) -> Result<Sample, String> {
     if sha256_hex(bytes) != slot.sha256 {
         return Err(format!("{}: SHA-256 does not match", slot.file));
     }
-    Sample::from_aiff(bytes).map_err(|e| format!("{}: AIFF inválido ({e})", slot.file))
+    Sample::from_aiff(bytes).map_err(|e| format!("{}: invalid AIFF ({e})", slot.file))
 }
 
 /// O conjunto da máquina a partir do pack: os slots do pack por cima
