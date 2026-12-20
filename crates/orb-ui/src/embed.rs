@@ -99,7 +99,7 @@ pub trait Embed: Send {
     ) -> Result<(), String> {
         let _ = names;
         if packs.iter().any(|p| p.is_some()) {
-            return Err("pack de samples não suportado aqui".into());
+            return Err("sample pack not supported here".into());
         }
         self.set_drum_kits(files)
     }

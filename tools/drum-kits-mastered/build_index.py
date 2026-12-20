@@ -268,7 +268,7 @@ def main():
                     "camelot-catalog.json")
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--packs-out", default=None,
-                    help="pasta do pack de samples (Elton 18/12): extrai "
+                    help="sample pack folder (Elton 18/12): extracts "
                          "cada slot AIFF dos kits vencedores para "
                          "<sha256>.aif (enderecado pelo conteudo) e o "
                          "indice sai v2, slot = {treatment, file, "

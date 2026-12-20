@@ -1041,8 +1041,8 @@ impl App {
                 // se o pack falhar
                 if crate::drum_kit_mastering::has_pack(mod_name) {
                     self.status = Some(format!(
-                        "Kit \"{mod_name}\": baixando o pack de samples (sem mod). \
-                         O kit embutido toca enquanto isso."
+                        "Kit \"{mod_name}\": downloading the sample pack (no mod). \
+                         The built-in kit plays meanwhile."
                     ));
                     return Kit::Standard;
                 }
@@ -1854,7 +1854,7 @@ impl App {
                 .cloned()
                 .unwrap_or_else(|| STANDARD.to_string());
             self.fail(format!(
-                "O pack de samples do kit {name} ainda está baixando; exporte quando ele pousar."
+                "The sample pack for kit {name} is still downloading; export once it lands."
             ));
             return;
         }
@@ -1870,7 +1870,7 @@ impl App {
                     .is_none_or(|a| a.name != *name)
             {
                 self.fail(format!(
-                    "O pack de samples do kit {name} não está carregado na {}; escolha o kit de novo antes de exportar.",
+                    "The sample pack for kit {name} is not loaded on the {}; choose the kit again before exporting.",
                     ["808", "909"][machine]
                 ));
                 return;
@@ -1947,7 +1947,7 @@ impl App {
                             )
                             .ok_or_else(|| {
                                 format!(
-                                    "O pack de samples do kit {} não decodifica na {}; exportação cancelada.",
+                                    "The sample pack for kit {} does not decode on the {}; export cancelled.",
                                     kit_names[m],
                                     ["808", "909"][m]
                                 )
@@ -1969,12 +1969,12 @@ impl App {
                                     Some(Ok(p)) => pack[m] = Some(p),
                                     Some(Err(e)) => {
                                         return Err(format!(
-                                            "{e}; exportação cancelada para não entregar o kit Standard no lugar do pack."
+                                            "{e}; export cancelled so the Standard kit is not delivered instead of the pack."
                                         ));
                                     }
                                     None => {
                                         return Err(format!(
-                                            "O pack de samples do kit {} não está disponível na {}; exportação cancelada.",
+                                            "The sample pack for kit {} is not available on the {}; export cancelled.",
                                             kit_names[m],
                                             ["808", "909"][m]
                                         ));
@@ -2593,7 +2593,7 @@ impl App {
                 });
                 self.doc.kit_names = names.clone();
                 self.panel.drum_kit = names;
-                self.status = Some("Baixando o pack de samples do kit (sem mod)…".to_string());
+                self.status = Some("Downloading the kit sample pack (no mod)…".to_string());
                 return;
             }
         }
@@ -2689,9 +2689,9 @@ impl App {
         }
         if let Some(e) = failed.into_iter().next() {
             if fell_back {
-                self.status = Some(format!("{e}; baixando o mod da coleção…"));
+                self.status = Some(format!("{e}; downloading the collection mod…"));
             } else {
-                self.fail(format!("{e}; o kit embutido toca nessa máquina."));
+                self.fail(format!("{e}; the built-in kit plays on that machine."));
             }
         }
     }

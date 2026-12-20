@@ -229,6 +229,25 @@ catalog found it — the scanned Mods list, the implicit Mods folder or
 cached collection index forces one fresh fetch instead of failing every
 kit. Per-machine kits ride in the RKIT chunk,
 which stock ReBirth ignores.
+**Sample pack without a mod (18/12):** with the v2 index, each kit
+slot also points at the extracted AIFF sample, published sample by
+sample on GitHub (`drum-kits/pack/<sha256>.aif`). A song whose kit is
+not installed downloads only the samples the machine needs, checks
+each size/SHA-256 and caches them
+(`~/.cache/reborn-338/drum-kits/pack/`) — downloaded once, it stays
+and the next open is offline, with no re-download and no `.rbm` file
+needed. This holds in every version: standalone/APK (selector and
+song open, disk cache), web (browser Cache API, sample by sample,
+without downloading the collection `.rbm`), Live PA (cache first for
+the fallback mod too: an already downloaded mod loads directly,
+download only when missing) and VST (the pack's raw AIFFs ride in
+the project state, like the mod bytes — it reopens offline). The 707
+already works this way: sample-by-sample kits from GitHub with a
+cache (disk/Cache API), downloaded once and kept.
+With no published pack or a failed download, it falls back to the
+local/downloaded mod and then to Standard with a warning, as before.
+Export never silently delivers Standard instead of a chosen pack:
+a pending or failed pack names the kit and stops the export.
 
 ### Android APK (native, fullscreen)
 

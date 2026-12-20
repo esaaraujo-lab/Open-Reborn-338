@@ -70,14 +70,14 @@ fn sha256_hex(bytes: &[u8]) -> String {
 pub fn checked_sample(slot: &PackSlot, bytes: &[u8]) -> Result<Sample, String> {
     if bytes.len() as u64 != slot.size {
         return Err(format!(
-            "{}: tamanho {} != {} do índice",
+            "{}: size {} != {} in the index",
             slot.file,
             bytes.len(),
             slot.size
         ));
     }
     if sha256_hex(bytes) != slot.sha256 {
-        return Err(format!("{}: SHA-256 não confere", slot.file));
+        return Err(format!("{}: SHA-256 does not match", slot.file));
     }
     Sample::from_aiff(bytes).map_err(|e| format!("{}: AIFF inválido ({e})", slot.file))
 }
@@ -118,7 +118,7 @@ pub fn composed_from_bytes(
     let mut samples = Vec::with_capacity(slots.len());
     for (slot, bytes) in slots {
         let sample = Sample::from_aiff(bytes)
-            .map_err(|e| format!("pack: slot {slot} não decodifica ({e})"))?;
+            .map_err(|e| format!("pack: slot {slot} does not decode ({e})"))?;
         samples.push((slot.clone(), sample));
     }
     Ok(composed(builtin, machine, samples))
@@ -168,7 +168,7 @@ where
                 }
                 let Some(bytes) = got else {
                     return Some(Err(format!(
-                        "pack de \"{name}\": {} não baixou ({last})",
+                        "pack for \"{name}\": {} did not download ({last})",
                         slot.file
                     )));
                 };
@@ -181,7 +181,7 @@ where
                 raw.push((slot_name.clone(), bytes));
                 samples.push((slot_name.clone(), sample));
             }
-            Err(e) => return Some(Err(format!("pack de \"{name}\": {e}"))),
+            Err(e) => return Some(Err(format!("pack for \"{name}\": {e}"))),
         }
     }
     Some(Ok(PackKit {
@@ -271,7 +271,7 @@ mod native {
                         .read_to_end(&mut buf)
                         .map_err(|e| format!("GET {url}: {e}"))?;
                     if buf.len() as u64 > limit {
-                        return Err(format!("GET {url}: maior que o índice"));
+                        return Err(format!("GET {url}: larger than the index"));
                     }
                     Ok(buf)
                 }) {
@@ -333,7 +333,7 @@ mod native {
                     raw.push((slot_name.clone(), bytes));
                     samples.push((slot_name.clone(), sample));
                 }
-                Err(e) => return Some(Err(format!("pack de \"{name}\": {e}"))),
+                Err(e) => return Some(Err(format!("pack for \"{name}\": {e}"))),
             }
         }
         Some(Ok(PackKit {
@@ -409,9 +409,7 @@ mod web {
         let resp = wasm_bindgen_futures::JsFuture::from(w.fetch_with_str_and_init(url, &init))
             .await
             .map_err(|e| format!("GET {url}: {}", js_text(e)))?;
-        let resp: web_sys::Response = resp
-            .dyn_into()
-            .map_err(|_| "não é uma resposta".to_string())?;
+        let resp: web_sys::Response = resp.dyn_into().map_err(|_| "not a response".to_string())?;
         if !resp.ok() {
             return Err(format!("GET {url}: HTTP {}", resp.status()));
         }
@@ -535,7 +533,10 @@ mod tests {
         let last = bad.len() - 1;
         bad[last] ^= 0xFF;
         assert!(checked_sample(&slot, &bad).is_err(), "SHA errado cai");
-        assert!(checked_sample(&slot, &bytes[..10]).is_err(), "tamanho cai");
+        assert!(
+            checked_sample(&slot, &bytes[..10]).is_err(),
+            "size check fails"
+        );
     }
 
     #[test]

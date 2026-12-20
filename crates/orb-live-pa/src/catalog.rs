@@ -603,7 +603,7 @@ mod tests {
         assert_ne!(
             composed.get(1025).audio(),
             builtin.get(1025).audio(),
-            "909 do pack, não Standard"
+            "909 from the pack, not Standard"
         );
     }
 }
