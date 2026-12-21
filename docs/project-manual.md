@@ -322,7 +322,16 @@ compensating by the Mix hears a drum tap early by the master-path part; the Mix 
 ### `orb` CLI
 `orb render` (song loop to WAV/FLAC/Ogg, far faster than real time), `orb play`, `orb info`
 (also `--json`), `orb to-json` / `from-json`, `orb mod` (recrypt, unpack, pack). `orb` itself
-uses no audio output, so it runs on servers and in containers.
+uses no audio output, so it runs on servers and in containers. By default `orb render`
+composes the same chain the app plays and exports: each machine's kit from RKIT (or the
+GLOB mod) treated by voice, the dedicated FX racks and the mastering chunks
+(MBUS/MRCK/MSTR/VSTR/BCSH) saved in the song; no chunk means off. `--raw` renders the
+bare corpus chain instead. `--master-preset NAME` (hard-techno, techno, drum-and-bass,
+liquid-dnb, neurofunk, acid, house, minimal-deep, melodic-techno, hardstyle, trance,
+psytrance, electro, dubstep) declares a family starting preset for that one render,
+announced on stderr, the song file unchanged; the preset aims at the family target and
+the song decides how close it lands. A kit that only exists in the sample pack is not
+downloaded by the CLI: pass its `.rbm` with `--mod`/`--mod-dir`.
 
 ## 5. Playing live (MIDI)
 
