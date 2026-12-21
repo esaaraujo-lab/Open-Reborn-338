@@ -703,3 +703,35 @@ fn the_web_page_fatal_banner_and_skin_timer() {
         "no unconditional hiding"
     );
 }
+
+/// B3 (audit 20/12): clicking Close/Copy consumes the click — the
+/// skin control under the button is not triggered along with it.
+#[test]
+fn fechar_e_copiar_nao_acionam_a_skin_embaixo() {
+    let mut h = Harness::new();
+    h.app.fail("boom");
+    h.settle();
+    let close = h.app.error_close_rect().unwrap().center();
+    let copy = h.app.error_copy_rect().unwrap().center();
+    // Copiar: copia, banner fica, painel não recebe evento
+    h.app.panel.events.clear();
+    h.click(copy);
+    assert_eq!(h.copied, ["boom"]);
+    assert!(h.app.error_open());
+    assert_eq!(panel_events(&h), 0, "Copiar não aciona a skin embaixo");
+    // Fechar: fecha, painel não recebe evento
+    h.settle();
+    h.app.panel.events.clear();
+    h.click(close);
+    assert!(!h.app.error_open());
+    assert_eq!(panel_events(&h), 0, "Fechar não aciona a skin embaixo");
+    // the button overlay is the top layer at the Close point
+    // (Middle, above the panel): it is what consumes the click
+    h.app.fail("de novo");
+    h.settle();
+    let close = h.app.error_close_rect().unwrap().center();
+    let top = h.ctx.layer_id_at(close).expect("camada no Fechar");
+    assert_eq!(top.order, egui::Order::Middle, "overlay over the button");
+    // e fora dos botões o banner continua click-through: Play embaixo
+    // of the banner gets the click (the_banner_blocks_nothing_... covers it)
+}

@@ -46,11 +46,15 @@ pub struct BannerOutcome {
 
 /// Draws the banner inside `ui` (the full width of the given space): title,
 /// cause (scrolls if long), how many wait in the queue and the
-/// Copy/Close actions. FLOATING and click-through (14/12): the area is
-/// non-interactive, so clicks pass through to the skin below — only
-/// Copy/Close respond, checked by hand in [`banner_click`].
+/// Copy/Close actions. FLOATING and click-through (14/12): outside the
+/// buttons clicks pass through to the skin below. Over Copy/Close sits an
+/// interactive overlay the exact size of the button
+/// ([`consume_banner_buttons`]), so a click/drag on them is consumed and
+/// does NOT trigger the covered control (audit 20/12, B3) — the banner
+/// area itself stays non-interactive, or it would block the whole panel
+/// below. The action is checked in [`banner_click`].
 pub fn draw_banner(ui: &mut Ui, message: &str, queued: usize) -> BannerOutcome {
-    // click-through: no widget inside senses a click (see the buttons below)
+    // click-through: no widget here feels a click (see overlay)
     ui.style_mut().interaction.selectable_labels = false;
     let mut out = BannerOutcome::default();
     let frame = Frame::new()
@@ -130,6 +134,25 @@ pub fn banner_click(ctx: &Context, outcome: &BannerOutcome, message: &str) -> bo
         }
     }
     false
+}
+
+/// Interactive overlay only over Copy/Close (B3): a `click_and_drag`
+/// widget the exact size of each button, in the Middle layer, so the
+/// click/drag on the button is consumed and does not trigger the skin
+/// control below. Outside the buttons nothing changes: the banner
+/// stays click-through. `salt` separates surfaces in the same context
+/// (standalone/plugin vs Live PA).
+pub fn consume_banner_buttons(ctx: &Context, outcome: &BannerOutcome, salt: &str) {
+    for (name, rect) in [("copy", outcome.copy), ("close", outcome.close)] {
+        if let Some(rect) = rect {
+            egui::Area::new(Id::unique(("orb_banner_button", salt, name)))
+                .order(Order::Middle)
+                .fixed_pos(rect.min)
+                .show(ctx, |ui| {
+                    ui.allocate_exact_size(rect.size(), Sense::click_and_drag());
+                });
+        }
+    }
 }
 
 impl App {
@@ -260,7 +283,8 @@ impl App {
         let queued = self.errors.len() - 1;
         let content = ctx.content_rect();
         let top = content.min.y + if self.menu { MENU_H } else { 0.0 } + 8.0;
-        let width = (content.width() - 24.0).max(120.0);
+        // contained on screen even when narrow: no 120 floor (B4)
+        let width = (content.width() - 24.0).clamp(40.0, content.width().max(40.0));
         let area = egui::Area::new(Id::unique("orb_error_banner"))
             .order(Order::Middle)
             .fixed_pos(egui::pos2(content.min.x + 12.0, top))
@@ -279,6 +303,7 @@ impl App {
         if ctx.input(|i| i.events.iter().any(|e| matches!(e, egui::Event::Copy))) {
             ctx.copy_text(message.clone());
         }
+        consume_banner_buttons(ctx, &outcome, "app");
         if banner_click(ctx, &outcome, &message) {
             self.dismiss_error();
         }
