@@ -124,7 +124,7 @@ Mapping, MIDI Learn, live playing. This is where keyboards and controllers conne
 **Desktop self-update (complete package, 2026-12-18):** on startup,
 every 6 h of session and 30 min after a check that failed on the
 network, it checks `update.json` at the root of this repository
-(jsDelivr, raw fallback, with retries); when a version newer than the
+(raw GitHub first — a branch index must not come from jsDelivr's up-to-12h cache —, jsDelivr fallback, with retries); when a version newer than the
 build's (`YYYY.MMDD.HHMM`) exists, a centered "Update available" prompt
 (PT/EN by device language) appears. "Later" silences that version for
 the session (a still newer one prompts again). "Download now" downloads
@@ -177,7 +177,7 @@ to focus it. The browser version at `/live/` plays both instances but has no MID
 is unavailable there); use the native app for controllers and keyboards, where the focused
 instrument per side switches from the controller or by touch.
 In the MIDI panel, below the connected-device scanner, the **controller
-library** lists every map in the GitHub index (206; jsDelivr first, raw
+library** lists every map in the GitHub index (206; raw first, being a branch index, jsDelivr
 fallback, retries and an on-disk cache for offline use) with search by
 name/manufacturer/model and, on each row, name, control count, confidence
 (verified/community/unverified), license and credit — the same list and
@@ -301,7 +301,7 @@ and contained on screen, portrait or landscape, with or without a
 style filter: wide content wraps, never pushes the window off-screen
 cutting names. **Auto-update:** on startup, every 6 h of session and
 30 min after a check that failed on the network, the APK checks
-`android/update.json` (jsDelivr, raw fallback); a newer version shows
+`android/update.json` (raw first, jsDelivr fallback); a newer version shows
 an update prompt and the button opens the latest APK (the `apk-latest`
 release) for the system installer to confirm over the current one.
 Downloading the APK inside the app and handing the file to the
@@ -471,8 +471,11 @@ If the Windows app exits silently on an Intel GPU, set `WGPU_BACKEND=dx12`.
 - VST3 only — no AU (Logic), AAX (Pro Tools), LV2 or ReWire.
 - Mod panel art is drawn as-is; no higher-resolution theme sets.
 
-Collection downloads (song, mod, kit, preset, index) go through the
-jsDelivr CDN first with raw GitHub as fallback, two attempts on each with a
+Collection downloads (song, mod, kit, preset) at a fixed commit go through
+the jsDelivr CDN first with raw GitHub as fallback; branch indices and files
+(`main`: kits, presets, drum-kits, update) go raw first with jsDelivr as
+fallback — the CDN caches a branch for up to 12 h and a stale index hid a
+just-published kit (fixed 2026-12-21). Two attempts on each with a
 short pause when the network fails midway ("network error"): a large mod
 like INFERNALIZER.rbm (5.4 MB) is not lost to a transient failure, and the
 error only shows after every attempt. Bytes always check against the index
