@@ -225,7 +225,7 @@ pub struct App {
     browser: Option<Browser>,
     /// The open song: its file, its mod, whether it has unsaved changes (task-047).
     pub doc: Document,
-    /// The open song's modular rack (Phase 0 / T9.1): the module list from its `RACK`
+    /// The open song's modular rack (Fase 0 / T9.1): the module list from its `RACK`
     /// chunk, empty for the fixed rack. The settings box carries it to the engine; the
     /// save writes it back through [`crate::document::compose`].
     pub modules: Vec<orb_engine::rack::ModuleSpec>,
@@ -252,53 +252,53 @@ pub struct App {
     /// The 303 whose GENERATE menu is open (the ORB-338X clone's RNDM button).
     /// None: no menu open.
     pub generate_open: Option<usize>,
-    /// The rack the runtime skin was last built for (Module 5, Step 1): when it
+    /// The rack the runtime skin was last built for (Module 5, Passo 1): when it
     /// differs from `modules`, the next frame rebuilds the skin.
     #[cfg(feature = "rack-modular")]
     rack_layout: Vec<orb_engine::rack::ModuleSpec>,
-    /// The module bands of the last built runtime skin (Module 5, Step 2): the
+    /// The module bands of the last built runtime skin (Module 5, Passo 2): the
     /// rack menu's hit areas, in rack order. Empty in the classic skins (no bands)
     /// and with no modules.
     #[cfg(feature = "rack-modular")]
     pub(crate) rack_bands: Vec<crate::rack_layout::Band>,
-    /// The next module id to hand out (Module 5, Step 2): one past the highest
+    /// The next module id to hand out (Module 5, Passo 2): one past the highest
     /// id in the rack, so a removed module's id is never reused in the session.
     #[cfg(feature = "rack-modular")]
     next_module_id: u32,
-    /// The target of the rack menu open now (Module 5, Step 2): which fixed row
+    /// The target of the rack menu open now (Module 5, Passo 2): which fixed row
     /// or module the background was right-clicked on; None on empty rack space,
     /// which opens no menu (the rack is fixed: no Add instrument menu).
     #[cfg(feature = "rack-modular")]
     pub(crate) rack_menu_target: Option<crate::rack_menu::MenuTarget>,
     /// The module a browser opened for Load mod/kit is choosing for (Module 5,
-    /// Step 2): None is the song's own kit (`use_kit`). Cleared when the browser
+    /// Passo 2): None is the song's own kit (`use_kit`). Cleared when the browser
     /// answers or is cancelled.
     #[cfg(feature = "rack-modular")]
     pub(crate) kit_target: Option<u32>,
-    /// Where the rack menu drew each item last (Module 5, Step 2): the tests'
+    /// Where the rack menu drew each item last (Module 5, Passo 2): the tests'
     /// click targets, like `browser_hit`. Cleared at the start of every frame.
     #[cfg(feature = "rack-modular")]
     pub(crate) rack_menu_hits: std::collections::HashMap<String, egui::Rect>,
-    /// The collapsed rows and modules of the session (Module 5, Step 3): a
+    /// The collapsed rows and modules of the session (Module 5, Passo 3): a
     /// collapsed row shows only its 24 px bar. Session-only: it never reaches
     /// the `.rbse`, and a song load clears it.
     #[cfg(feature = "rack-modular")]
     pub(crate) collapsed: std::collections::HashSet<crate::rack_layout::Owner>,
-    /// The collapse set the runtime skin was last built for (Module 5, Step 3):
+    /// The collapse set the runtime skin was last built for (Module 5, Passo 3):
     /// when it differs from `collapsed`, the next frame rebuilds the skin.
     #[cfg(feature = "rack-modular")]
     collapsed_layout: std::collections::HashSet<crate::rack_layout::Owner>,
-    /// The owners with a dedicated FX rack in the session (Module 5, Step 5):
+    /// The owners with a dedicated FX rack in the session (Module 5, Passo 5):
     /// their instrument sounds through its own PCF/Delay/Dist/Comp before the
     /// Master. Persists in the `.rbse` (`RACK` for modules, `RFXD` for the fixed
     /// rack); the panel's `fx_*`/`s3m_*` controls carry the settings.
     #[cfg(feature = "rack-modular")]
     pub(crate) dedicated_fx: std::collections::HashSet<crate::rack_layout::Owner>,
-    /// The dedicated set the runtime skin was last built for (Module 5, Step 5):
+    /// The dedicated set the runtime skin was last built for (Module 5, Passo 5):
     /// when it differs from `dedicated_fx`, the next frame rebuilds the skin.
     #[cfg(feature = "rack-modular")]
     dedicated_layout: std::collections::HashSet<crate::rack_layout::Owner>,
-    /// The dedicated FX bands of the last built runtime skin (Module 5, Step 5):
+    /// The dedicated FX bands of the last built runtime skin (Module 5, Passo 5):
     /// the rack menu's hit areas, in rack order. Empty in the classic skins (no bands)
     /// and with no dedicated racks.
     #[cfg(feature = "rack-modular")]
@@ -306,11 +306,11 @@ pub struct App {
     /// Whether a song has settled yet; until then the "previous kit" of the startup sound's
     /// rule is none and the first song's mod plays (task-099).
     pub(crate) settled: bool,
-    /// The unclosed errors: the first is in the banner (`App::error_banner_ui`),
-    /// the rest wait in the queue.
+    /// Os erros não fechados: o primeiro está no banner (`App::error_banner_ui`),
+    /// o resto espera na fila.
     pub errors: std::collections::VecDeque<String>,
-    /// Per repeated-error kind (`App::notify`): how many times it came and the
-    /// text in the banner, to update in place without stacking.
+    /// Por tipo de erro repetido (`App::notify`): quantas vezes veio e o
+    /// texto que está no banner, para atualizar no lugar sem empilhar.
     pub(crate) notified: std::collections::HashMap<String, (u32, String)>,
     /// The audio stream's health (None: no stream), checked every frame: a lost device or a
     /// stall is reported once (`App::check_audio`), as in `orb-play` (task-139).
@@ -325,15 +325,15 @@ pub struct App {
     #[cfg(not(target_arch = "wasm32"))]
     pub midi: Option<crate::midi::MidiRuntime>,
     audio_reported: bool,
-    /// The current action's errors, shown in a single banner at the end (`App::action`).
+    /// Os erros da ação em curso, mostrados num banner só no fim (`App::action`).
     pub(crate) batch: Option<Vec<String>>,
-    /// Where the banner's Close was last drawn.
+    /// Onde o Fechar do banner foi desenhado por último.
     pub(crate) error_close: Option<Rect>,
-    /// Where the whole banner was last drawn.
+    /// Onde o banner inteiro foi desenhado por último.
     pub(crate) error_banner: Option<Rect>,
-    /// Where the banner's Copy was last drawn.
+    /// Onde o Copiar do banner foi desenhado por último.
     pub(crate) error_copy: Option<Rect>,
-    /// Where the banner text was last drawn.
+    /// Onde o texto do banner foi desenhado por último.
     pub(crate) error_text: Option<Rect>,
     /// What was done, shown at the bottom of the window ("Saved ...").
     pub status: Option<String>,
@@ -479,7 +479,7 @@ pub struct App {
     /// The same for the plugin's Options > Output Routing window (`App::routing_ui`, task-300).
     pub(crate) routing_open: bool,
     pub(crate) routing_serial: u32,
-    /// Options > Controller: scanner/test/generator window.
+    /// Options > Controladora: scanner/test/generator window.
     #[cfg(not(target_arch = "wasm32"))]
     pub(crate) controller_open: bool,
     #[cfg(not(target_arch = "wasm32"))]
@@ -523,7 +523,7 @@ pub struct App {
     /// rack, the song and the row focus are untouched.
     pub focus: Option<usize>,
     /// Whether the focus mode is pinned on one row (a single-machine plugin's row,
-    /// Phase 1b): the back button is hidden and nothing leaves the focus.
+    /// Fase 1b): the back button is hidden and nothing leaves the focus.
     pub focus_pinned: bool,
     /// The focused skin of the last frame, by its base skin and row.
     focus_cached: Option<FocusCached>,
@@ -959,7 +959,7 @@ impl App {
     }
 
     /// Whether the fixed row `row` is collapsed in the modern skin (Module 5,
-    /// Step 3): the classic skin keeps the fixed rack, so it never is.
+    /// Passo 3): the classic skin keeps the fixed rack, so it never is.
     #[cfg(feature = "rack-modular")]
     pub(crate) fn is_collapsed_row(&self, row: usize) -> bool {
         !self.theme().is_classic()
@@ -969,7 +969,7 @@ impl App {
     }
 
     /// The owner of the module or fixed row a control's `section` belongs to
-    /// (Module 5, Step 3): the fixed machine sections first, else the module
+    /// (Module 5, Passo 3): the fixed machine sections first, else the module
     /// band with that section. A dedicated rack's sections (`fx_<owner>_<plate>`,
     /// the sampler's `s3m_dist`/`s3m_comp`) belong to their rack's owner. None:
     /// the control is not in a collapsible row.
@@ -998,7 +998,7 @@ impl App {
         }
     }
 
-    /// The nearest visible row to `row` (Module 5, Step 3): above first, else
+    /// The nearest visible row to `row` (Module 5, Passo 3): above first, else
     /// below; None when every row is collapsed.
     #[cfg(feature = "rack-modular")]
     fn nearest_visible_row(&self, row: usize) -> Option<usize> {
@@ -1008,7 +1008,7 @@ impl App {
             .or_else(|| (row + 1..crate::skin::ROW_COUNT).find(|r| !self.is_collapsed_row(*r)))
     }
 
-    /// Collapses or expands a row or module (Module 5, Step 3): the skin is
+    /// Collapses or expands a row or module (Module 5, Passo 3): the skin is
     /// rebuilt on the next frame. Session-only: the document is not modified,
     /// and the collapse never reaches the `.rbse`.
     #[cfg(feature = "rack-modular")]
@@ -1018,7 +1018,7 @@ impl App {
         }
     }
 
-    /// Adds or removes an owner's dedicated FX rack (Module 5, Step 5): the skin
+    /// Adds or removes an owner's dedicated FX rack (Module 5, Passo 5): the skin
     /// is rebuilt on the next frame. Persists in the `.rbse` and marks the
     /// document modified; removing it returns the instrument to the Master.
     #[cfg(feature = "rack-modular")]
@@ -1030,14 +1030,14 @@ impl App {
         self.studio_start();
     }
 
-    /// Whether the owner has a dedicated FX rack (Module 5, Step 5): the rack
+    /// Whether the owner has a dedicated FX rack (Module 5, Passo 5): the rack
     /// menu's label toggles on it.
     #[cfg(feature = "rack-modular")]
     pub(crate) fn has_dedicated_fx(&self, owner: crate::rack_layout::Owner) -> bool {
         self.dedicated_fx.contains(&owner)
     }
 
-    /// The machine section of the module `id` (Module 5, Step 5): the same
+    /// The machine section of the module `id` (Module 5, Passo 5): the same
     /// numbering `rack_layout::build` uses for its bands, so the dedicated rack's
     /// panel prefix (`fx_<section>`) matches the band even in the classic skins,
     /// where the bands are never built.
@@ -1068,7 +1068,7 @@ impl App {
         None
     }
 
-    /// The panel prefix of an owner's dedicated rack (Module 5, Step 5):
+    /// The panel prefix of an owner's dedicated rack (Module 5, Passo 5):
     /// `fx_tb303_1`, `fx_tr808`, `fx_tb303_3` for a module, `s3m` for the sampler.
     /// None when the module is gone.
     #[cfg(feature = "rack-modular")]
@@ -1087,7 +1087,7 @@ impl App {
     }
 
     /// The dedicated racks of the session as chunk blocks, for the save (Module 5,
-    /// Step 5): one pair per owner in `dedicated_fx`, read from the panel. Fixed
+    /// Passo 5): one pair per owner in `dedicated_fx`, read from the panel. Fixed
     /// owners first, then modules by id, so the save is stable across frames.
     #[cfg(feature = "rack-modular")]
     pub(crate) fn dedicated_pairs(&self) -> Vec<(crate::rack_layout::Owner, rbs::DedicatedFx)> {
@@ -1105,7 +1105,7 @@ impl App {
         pairs
     }
 
-    /// The next module id after the rack changed (Module 5, Step 2): one past the
+    /// The next module id after the rack changed (Module 5, Passo 2): one past the
     /// highest id in the rack. A song load calls it after the rack is set; a test
     /// does the same after pushing the modules a song already holds.
     #[cfg(feature = "rack-modular")]
@@ -1115,7 +1115,7 @@ impl App {
         self.collapsed.clear();
     }
 
-    /// The modular rack's runtime skin (Module 5, Step 1): when the rack changed, the
+    /// The modular rack's runtime skin (Module 5, Passo 1): when the rack changed, the
     /// modern skin is rebuilt from the base table plus one band per module, and the
     /// panel seeds the new controls' demo values. The classic skins have no module bands
     /// (their bitmaps cannot split), so they keep the fixed rack.
@@ -1147,7 +1147,7 @@ impl App {
             self.rack_fx_bands = layout.fx_bands;
             // a collapsed row keeps no focus: the keyboard focus and the focus
             // mode move to the nearest visible row above, else below
-            // (Module 5, Step 3)
+            // (Module 5, Passo 3)
             if self
                 .collapsed
                 .contains(&crate::rack_layout::Owner::Fixed(self.panel.focus))
@@ -1243,7 +1243,7 @@ impl App {
             return;
         }
         // a collapsed row does not open in focus: its bar has no plate to edit
-        // (Module 5, Step 3; without the flag no row collapses)
+        // (Module 5, Passo 3; without the flag no row collapses)
         #[cfg(feature = "rack-modular")]
         let collapsed = layout.row_at(p).is_some_and(|r| self.is_collapsed_row(r));
         #[cfg(not(feature = "rack-modular"))]
@@ -1289,7 +1289,7 @@ impl App {
         self.apply_theme();
         // the theme switch drops the runtime skin: the next frame rebuilds it from
         // the rack and the collapse set, so a collapsed row stays collapsed across
-        // the switch (Module 5, Step 3)
+        // the switch (Module 5, Passo 3)
         #[cfg(feature = "rack-modular")]
         if changed {
             self.rack_layout = Vec::new();
@@ -1481,10 +1481,10 @@ impl App {
         }
     }
 
-    /// The status message: a FLOATING pill over the skin (Elton
-    /// 14/12), reserving no strip — showing/closing never moves the
-    /// interface. An error does not stay here, it stays in the floating
-    /// banner (`App::error_banner_ui`).
+    /// A mensagem de status: pílula FLUTUANTE sobre a skin (Elton
+    /// 14/12), sem reservar faixa — mostrar/fechar nunca move a
+    /// interface. Erro não fica aqui, fica no banner flutuante
+    /// (`App::error_banner_ui`).
     fn status_bar(&mut self, ui: &Ui) {
         let Some(text) = self.status.clone() else {
             self.status_rect = None;
@@ -1497,33 +1497,29 @@ impl App {
         }
         let status_age = now - self.status_seen.as_ref().map_or(now, |(_, t)| *t);
         let avail = ui.ctx().content_rect();
-        let max_w = (avail.width() - 24.0).max(80.0);
-        // manual word wrap, measured in the pill's font
+        // contida na tela mesmo estreita: sem piso que estoure (B4)
+        let max_w = (avail.width() - 24.0).clamp(40.0, avail.width().max(40.0));
+        // quebra manual por palavras, medida na fonte da pílula;
+        // palavra maior que a pílula (caminho/URL) parte no meio
         let font = egui::FontId::proportional(12.0);
-        let measure = |ui: &Ui, t: &str| {
+        let measure = |t: &str| {
             ui.ctx()
                 .fonts_mut(|f| f.layout_no_wrap(t.to_owned(), font.clone(), Color32::WHITE))
                 .size()
                 .x
         };
-        let mut lines: Vec<String> = Vec::new();
-        for word in text.split_whitespace() {
-            match lines.last_mut() {
-                Some(line) if measure(ui, &format!("{line} {word}")) <= max_w - 20.0 => {
-                    line.push(' ');
-                    line.push_str(word);
-                }
-                _ => lines.push(word.to_owned()),
-            }
-        }
-        if lines.is_empty() {
-            lines.push(String::new());
-        }
-        let text_w = lines.iter().map(|l| measure(ui, l)).fold(0.0f32, f32::max);
-        let size = Vec2::new(text_w + 20.0, lines.len() as f32 * 15.0 + 9.0);
-        let pos = Pos2::new(avail.min.x + 12.0, avail.max.y - 12.0 - size.y);
-        // drawn last over the skin (floating overlay, with no area/layer
-        // of its own: clicks pass through, nothing moves)
+        let lines = wrap_status(&text, (max_w - 20.0).max(10.0), &measure);
+        let text_w = lines.iter().map(|l| measure(l)).fold(0.0f32, f32::max);
+        let size = Vec2::new(
+            (text_w + 20.0).min(max_w),
+            lines.len() as f32 * 15.0 + 9.0,
+        );
+        let pos = Pos2::new(
+            (avail.min.x + 12.0).min(avail.max.x - size.x),
+            avail.max.y - 12.0 - size.y,
+        );
+        // desenhada por último sobre a skin (overlay flutuante, sem
+        // área/camada própria: clique atravessa, nada se move)
         let r = Rect::from_min_size(pos, size);
         let painter = ui.painter();
         painter.rect(
@@ -1544,8 +1540,8 @@ impl App {
         }
         let rect = Some(r);
         self.status_rect = rect;
-        // A click on the browser or the prompt above does not dismiss it; a click on the
-        // banner does not either (another layer, checked below).
+        // Clique no browser ou no prompt por cima não dispensa; clique no
+        // banner também não (outra camada, checada abaixo).
         let blocked = self.browser.is_some() || self.asking();
         let clicked = ui.input(|i| i.pointer.any_click().then(|| i.pointer.interact_pos()));
         if !blocked
@@ -1560,7 +1556,7 @@ impl App {
         }
     }
 
-    /// Where the status pill was last drawn (tests).
+    /// Onde a pílula de status foi desenhada por último (testes).
     pub fn status_rect(&self) -> Option<Rect> {
         self.status_rect
     }
@@ -1613,7 +1609,7 @@ impl App {
             crate::preset_library::ensure_index();
             crate::drum_kit_mastering::ensure_index();
             // índice de kits tratados pousou: reaplica o kit atual já
-            // voice-mastered (o cru tocava enquanto baixava)
+            // masterizado por voz (o cru tocava enquanto baixava)
             let generation = crate::drum_kit_mastering::generation();
             if generation != self.drum_kit_mastering_gen {
                 self.drum_kit_mastering_gen = generation;
@@ -1639,9 +1635,9 @@ impl App {
                     self.apply_drum_kits_maybe_async(kits, names, Some(machine));
                 }
             }
-            // treated-kit index: embedded/cache play treated and the
-            // fetch retries in the background — a network failure never
-            // becomes an error banner
+            // índice de kits tratados: embutido/cache tocam tratado e a
+            // busca repete em segundo plano — falha de rede não vira
+            // banner de erro (Elton, 16/12)
             if !self.kit_index_error_shown
                 && crate::kit_library::index_error().is_some()
                 && !crate::kit_library::catalog()
@@ -1650,7 +1646,7 @@ impl App {
             {
                 self.kit_index_error_shown = true;
                 self.fail(
-                    "Online kits unavailable (no network?) — embedded kits and cache still work",
+                    "Kits online indisponíveis (sem rede?) — os embutidos e o cache funcionam",
                 );
             }
         }
@@ -1679,17 +1675,17 @@ impl App {
             if let Some(def) = crate::default_kit::kit_by_name(&kit) {
                 self.kit_pending = None;
                 self.load_kit(def);
-                self.status = Some(format!("Kit {kit} loaded on the 707"));
+                self.status = Some(format!("Kit {kit} carregado na 707"));
             } else if kit == "User" {
                 self.kit_pending = None;
                 self.kit_applied = kit;
             } else if let Some(token) = crate::kit_library::request_kit(&kit) {
                 self.kit_pending = Some((token, kit.clone(), self.kit_applied.clone()));
-                self.status = Some(format!("Downloading kit {kit}…"));
+                self.status = Some(format!("Baixando kit {kit}…"));
             } else {
                 self.kit_pending = None;
                 self.panel.sampler_kit = self.kit_applied.clone();
-                self.fail(format!("Kit {kit} is not in the kit library"));
+                self.fail(format!("Kit {kit} não está na biblioteca de kits"));
             }
         }
         for (machine, name) in drum_kits {
@@ -1723,7 +1719,7 @@ impl App {
                 return;
             }
             self.load_kit(def);
-            self.status = Some(format!("Kit {name} restored on the 707"));
+            self.status = Some(format!("Kit {name} restaurado na 707"));
             return;
         }
         if lanes_whole && self.panel.sampler_alt_complete() {
@@ -1733,7 +1729,7 @@ impl App {
             Some(token) => {
                 self.kit_restore_tried = name.clone();
                 self.kit_pending = Some((token, name.clone(), name.clone()));
-                self.status = Some(format!("Downloading kit {name}…"));
+                self.status = Some(format!("Baixando kit {name}…"));
             }
             None => {
                 // the index may still be downloading: wait for it
@@ -1765,11 +1761,11 @@ impl App {
     pub(crate) fn studio_load(&mut self, lane: usize) {
         #[cfg(not(target_arch = "wasm32"))]
         if self.sampler_file.is_some() {
-            self.fail("A sample is still importing; try again");
+            self.fail("Um sample ainda está importando; tente de novo");
             return;
         }
         if self.sampler_decode.is_some() {
-            self.fail("A sample is still importing; try again");
+            self.fail("Um sample ainda está importando; tente de novo");
             return;
         }
         #[cfg(target_arch = "wasm32")]
@@ -1789,7 +1785,7 @@ impl App {
     fn studio_load_native(&mut self, lane: usize) {
         self.sampler_pick_lane = Some(lane);
         self.open_browser(Mode::OpenSample);
-        self.status = Some(format!("Choose a sample for lane {}...", lane + 1));
+        self.status = Some(format!("Escolha um sample para a lane {}...", lane + 1));
     }
 
     /// The sample browser's choice: read + decode on a worker, then the
@@ -1797,7 +1793,7 @@ impl App {
     #[cfg(not(target_arch = "wasm32"))]
     pub(crate) fn studio_load_chosen(&mut self, path: PathBuf) {
         let Some(lane) = self.sampler_pick_lane.take() else {
-            self.fail("Sample LOAD: no lane is waiting for the file");
+            self.fail("LOAD de sample: nenhuma lane esperando o arquivo");
             return;
         };
         self.studio_load_path(lane, path);
@@ -1812,7 +1808,7 @@ impl App {
     #[cfg(not(target_arch = "wasm32"))]
     fn studio_load_path(&mut self, lane: usize, path: PathBuf) {
         if self.sampler_decode.is_some() || self.sampler_file.is_some() {
-            self.fail("A sample is still importing; try again");
+            self.fail("Um sample ainda está importando; tente de novo");
             return;
         }
         let name = path
@@ -1825,7 +1821,7 @@ impl App {
             .unwrap_or_default();
         let (tx, rx) = std::sync::mpsc::channel();
         self.sampler_file = Some((lane, rx));
-        self.status = Some(format!("Importing {name} into lane {}...", lane + 1));
+        self.status = Some(format!("Importando {name} para a lane {}...", lane + 1));
         std::thread::Builder::new()
             .name("sample-load".into())
             .spawn(move || {
@@ -1833,13 +1829,13 @@ impl App {
                     let len = std::fs::metadata(&path).map(|m| m.len()).unwrap_or(0);
                     if len > 64 * 1024 * 1024 {
                         return Err(format!(
-                            "{name}: file too large for a sample (64 MiB limit)"
+                            "{name}: arquivo grande demais para sample (limite 64 MiB)"
                         ));
                     }
                     let bytes = std::fs::read(&path)
-                        .map_err(|e| format!("Could not read {}: {e}", path.display()))?;
+                        .map_err(|e| format!("Não consegui ler {}: {e}", path.display()))?;
                     let wave = orb_engine::studio::audio_file::Wave::decode(&bytes)
-                        .map_err(|e| format!("Could not import the sample: {e}"))?;
+                        .map_err(|e| format!("Não consegui importar o sample: {e}"))?;
                     Ok((name, format, std::sync::Arc::new(bytes), wave))
                 })();
                 let _ = tx.send(result);
@@ -1848,7 +1844,7 @@ impl App {
     }
 
     /// The native LOAD: the file dialog, then the decode worker.
-    #[cfg(not(target_arch = "wasm32"))]
+    #[cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))]
     fn studio_load_native(&mut self, lane: usize) {
         let Some(path) = rfd::FileDialog::new()
             .add_filter(
@@ -1874,7 +1870,7 @@ impl App {
         bytes: Vec<u8>,
     ) {
         if self.sampler_decode.is_some() {
-            self.fail("A sample is still importing; try again");
+            self.fail("Um sample ainda está importando; tente de novo");
             return;
         }
         let bytes = std::sync::Arc::new(bytes);
@@ -1884,7 +1880,7 @@ impl App {
         std::thread::spawn(move || {
             let _ = tx.send(orb_engine::studio::audio_file::Wave::decode(&bytes));
         });
-        self.status = Some(format!("Importing {name} to lane {}...", lane + 1));
+        self.status = Some(format!("Importando {name} para a lane {}...", lane + 1));
     }
 
     /// Drag-drop onto the 707 row: an audio file dropped on a lane pad
@@ -1941,7 +1937,7 @@ impl App {
                     self.panel.sampler_inst = lane + 1;
                     self.studio_load_bytes(lane, name, format, bytes);
                 }
-                Err(e) => self.fail(format!("Could not read {}: {e}", path.display())),
+                Err(e) => self.fail(format!("Não consegui ler {}: {e}", path.display())),
             }
         }
     }
@@ -1960,7 +1956,7 @@ impl App {
                     self.sampler_file = Some((lane, rx));
                 }
                 Err(std::sync::mpsc::TryRecvError::Disconnected) => {
-                    self.fail("The sample import stopped unexpectedly");
+                    self.fail("A importação do sample parou inesperadamente");
                 }
             }
         }
@@ -1969,11 +1965,11 @@ impl App {
         };
         match rx.try_recv() {
             Ok(Ok(wave)) => self.studio_wave_done(lane, wave),
-            Ok(Err(e)) => self.fail(format!("Could not import the sample: {e}")),
+            Ok(Err(e)) => self.fail(format!("Não consegui importar o sample: {e}")),
             // Still decoding: take the slot again for the next frame.
             Err(std::sync::mpsc::TryRecvError::Empty) => self.sampler_decode = Some((lane, rx)),
             Err(std::sync::mpsc::TryRecvError::Disconnected) => {
-                self.fail("Sample import stopped unexpectedly");
+                self.fail("A importação do sample parou inesperadamente");
             }
         }
     }
@@ -2008,7 +2004,7 @@ impl App {
                 }
             } else {
                 self.fail(format!(
-                    "{name}: the song samples exceed the 16 MiB limit; lane {} was left empty",
+                    "{name}: os samples da música passam do limite de 16 MiB; a lane {} ficou vazia",
                     lane + 1
                 ));
                 return;
@@ -2058,7 +2054,7 @@ impl App {
                 Err(e) => {
                     self.panel.sampler_samples[lane] = None;
                     self.fail(format!(
-                        "kit sample {name} did not decode ({e}); the lane was left empty"
+                        "o sample {name} do kit não decodificou ({e}); a lane ficou vazia"
                     ));
                 }
             }
@@ -2104,12 +2100,12 @@ impl App {
         match result {
             Ok(download) => {
                 self.load_downloaded_kit(download);
-                self.status = Some(format!("Kit {name} loaded on the 707"));
+                self.status = Some(format!("Kit {name} carregado na 707"));
             }
             Err(e) => {
                 self.panel.sampler_kit = previous;
                 self.fail(format!(
-                    "Could not download kit {name}: {e}. The lanes were left as they were."
+                    "Não consegui baixar o kit {name}: {e}. As lanes ficaram como estavam."
                 ));
                 let settings = self.sampler_settings();
                 if let Some(link) = &mut self.link {
@@ -2135,7 +2131,7 @@ impl App {
                 Err(e) => {
                     self.panel.sampler_samples[lane] = None;
                     self.fail(format!(
-                        "lane {} sample did not decode ({e}); the lane was left empty",
+                        "o sample da lane {} não decodificou ({e}); a lane ficou vazia",
                         lane + 1
                     ));
                 }
@@ -2153,7 +2149,7 @@ impl App {
                 Err(e) => {
                     self.panel.sampler_alt_samples[slot] = None;
                     self.status = Some(format!(
-                        "alternate sample {} did not decode ({e}); left empty",
+                        "o sample alternado {} não decodificou ({e}); ficou vazio",
                         slot + 1
                     ));
                 }
@@ -2839,7 +2835,7 @@ impl App {
         }
         if let Some(why) = self.audio_health.as_ref().and_then(|h| h.failure()) {
             self.audio_reported = true;
-            self.fail(format!("Audio output: {why}"));
+            self.fail(format!("Saída de áudio: {why}"));
         }
     }
 
@@ -2854,7 +2850,7 @@ impl App {
         let errors = link.player().take_errors();
         if !errors.is_empty() && !self.audio_reported {
             self.audio_reported = true;
-            self.fail(format!("Audio output: {}", errors.join("; ")));
+            self.fail(format!("Saída de áudio: {}", errors.join("; ")));
         }
     }
 
@@ -2893,7 +2889,7 @@ impl App {
         let ppp = ui.ctx().pixels_per_point();
         // the classic theme shows the classic skin
         self.apply_theme();
-        // the modular rack's runtime skin (Module 5, Step 1): the modern skin is rebuilt
+        // the modular rack's runtime skin (Module 5, Passo 1): the modern skin is rebuilt
         // from the base table plus one band per module when the rack changed
         #[cfg(feature = "rack-modular")]
         self.rebuild_rack_skin();
@@ -2968,8 +2964,8 @@ impl App {
         crate::backdrop::paint(ui, avail, &view, layout.size, self.settings.desk);
         self.panel.held = None;
 
-        // With the browser or the prompt open the panel receives no key or
-        // click; the error banner blocks nothing
+        // Com o browser ou o prompt abertos o painel não recebe tecla nem
+        // clique; o banner de erro não bloqueia nada
         // and no clicks of its own.
         if self.is_plugin() {
             // a plugin's editor has no keyboard at all (task-201): the host keeps its keys
@@ -3034,13 +3030,13 @@ impl App {
         self.studio_frame();
         // a kit downloading in the background lands between frames:
         // keep drawing until it applies, or stopped the status stays
-        // "Downloading kit…" and the kit never switches (Elton 13/12)
+        // "Baixando kit…" and the kit never switches (Elton 13/12)
         if self.kit_pending.is_some() {
             ui.ctx()
                 .request_repaint_after(std::time::Duration::from_millis(100));
         }
         // the skin draws the state (task-266).
-        // the rack menu's hit areas (Module 5, Step 2): the background and the module
+        // the rack menu's hit areas (Module 5, Passo 2): the background and the module
         // bands go UNDER the controls, so a right-click on a control opens no menu
         // (Decide 2) and a right-click on empty panel space opens the rack's; the
         // areas are installed before `panel_input` because egui gives the click to
@@ -3186,7 +3182,7 @@ impl App {
                     // prev/next collection navigation (the Live
                     // PA loads per instance from its catalog).
                     self.status = Some(
-                        "Load previous/next: no collection navigation in the standalone".into(),
+                        "Load anterior/próxima: sem navegação de coleção no standalone".into(),
                     );
                 }
                 midi_persist = tick.persist;
@@ -3235,7 +3231,7 @@ impl App {
         self.embed_focused_section();
         self.status_bar(ui);
         let ctx = ui.ctx().clone();
-        // the error banner: non-modal, it blocks nothing outside it
+        // o banner de erro: não-modal, não bloqueia nada fora dele
         self.error_banner_ui(&ctx);
         if self.menu {
             self.menu_bar(ui);
@@ -3269,7 +3265,7 @@ impl App {
             crate::update::update_ui(&ctx, false);
             // Install clicked in the update prompt: close through
             // the unsaved-song prompt; once closing is allowed
-            // (here, or in close_if_allowed after Save/Discard)
+            // (here, or in close_if_allowed after Salvar/Descartar)
             // the verified installer launches first.
             if crate::update::install_close_pending() && self.request_close() {
                 // on error the prompt shows it and the app stays open
@@ -3442,4 +3438,64 @@ pub fn save_png(path: &PathBuf, image: &egui::ColorImage) -> Result<(), image::I
         raw.extend_from_slice(&p.to_array());
     }
     image::save_buffer(path, &raw, w as u32, h as u32, image::ColorType::Rgba8)
+}
+
+/// Quebra o texto da pílula de status em linhas de no máximo
+/// `max_text_w` (medido por `measure`): por palavras, e palavra
+/// maior que a linha (caminho/URL sem espaço) é partida por
+/// caractere — a pílula nunca estoura a tela (auditoria 20/12, B4).
+pub(crate) fn wrap_status(
+    text: &str,
+    max_text_w: f32,
+    measure: &dyn Fn(&str) -> f32,
+) -> Vec<String> {
+    let mut lines: Vec<String> = Vec::new();
+    for word in text.split_whitespace() {
+        // parte a palavra longa em pedaços que cabem numa linha
+        let mut rest = word;
+        while measure(rest) > max_text_w {
+            let mut cut = rest.len();
+            while cut > 0 && measure(&rest[..cut]) > max_text_w {
+                cut = rest[..cut].char_indices().next_back().map_or(0, |(i, _)| i);
+            }
+            if cut == 0 {
+                // um caractere só já estoura: ele vai sozinho
+                cut = rest.char_indices().nth(1).map_or(rest.len(), |(i, _)| i);
+            }
+            lines.push(rest[..cut].to_owned());
+            rest = &rest[cut..];
+        }
+        match lines.last_mut() {
+            Some(line) if measure(&format!("{line} {rest}")) <= max_text_w => {
+                line.push(' ');
+                line.push_str(rest);
+            }
+            _ => lines.push(rest.to_owned()),
+        }
+    }
+    if lines.is_empty() {
+        lines.push(String::new());
+    }
+    lines
+}
+
+#[cfg(test)]
+mod wrap_status_tests {
+    use super::wrap_status;
+
+    #[test]
+    fn palavra_longa_parte_e_nada_estoura() {
+        // cada caractere mede 10: linha cabe 5
+        let m = |t: &str| t.chars().count() as f32 * 10.0;
+        let lines = wrap_status(
+            "salvo em /home/elton/Downloads/musica-muito-longa.rbs ok",
+            50.0,
+            &m,
+        );
+        assert!(lines.iter().all(|l| m(l) <= 50.0), "{lines:?}");
+        assert!(lines.len() > 3, "{lines:?}");
+        // texto curto fica numa linha; vazio vira uma linha vazia
+        assert_eq!(wrap_status("oi", 50.0, &m), ["oi"]);
+        assert_eq!(wrap_status("", 50.0, &m), [""]);
+    }
 }
