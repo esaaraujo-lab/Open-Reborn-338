@@ -205,7 +205,16 @@ down aligned in every skin and app. In Classic, the DELAY step display sits in t
 printed window, readable over the STEP label. The list
 only offers mods that load (recrypted); ReBirth 1.x mods stay out of
 the kit list (they still resolve for a song that names them) and mods
-from a subfolder of the mods folder list at the end of the queue. A
+from a subfolder of the mods folder list at the end of the queue.
+Kits derived from community mods also stay out of the list
+(`listed: false` in the kit index): the list shows our kits
+(Black Tie, DnB, Hard Drum & Bass and specials), the original mods
+and locally installed ones. A song naming a community kit still
+resolves — it downloads only that kit's samples on demand, caches
+them for offline opening, and without network looks in the installed
+mods before falling back to Standard, with an on-screen notice. A
+new kit or mod arrives on its own through the online index of the
+samples/mods repository, without updating the app. A
 non-recrypted variant of the same
 name never takes the recrypted one's place. Choosing the same kit again retries
 a failed load or download. Switching from a loaded kit to an absent one
