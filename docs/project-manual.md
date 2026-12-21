@@ -208,19 +208,16 @@ no new grain (change the wood and it follows), at the default finish too. The Pa
 and Mixer plates extend across the strip in their own plate art and
 color (following the theme), and Pattern, MIX and effects shift
 down aligned in every skin and app. In Classic, the DELAY step display sits in the plate's
-printed window, readable over the STEP label. The list
-only offers mods that load (recrypted); ReBirth 1.x mods stay out of
-the kit list (they still resolve for a song that names them) and mods
-from a subfolder of the mods folder list at the end of the queue.
-Kits derived from community mods also stay out of the list
-(`listed: false` in the kit index): the list shows our kits
-(Black Tie, DnB, Hard Drum & Bass and specials), the original mods
-and locally installed ones. A song naming a community kit still
-resolves — it downloads only that kit's samples on demand, caches
-them for offline opening, and without network looks in the installed
-mods before falling back to Standard, with an on-screen notice. A
-new kit or mod arrives on its own through the online index of the
-samples/mods repository, without updating the app. A
+printed window, readable over the STEP label. The 808/909 kit list is the same in the webapp, the APK and the
+standalone and shows only our own kits (Black Tie, DnB, Hard Drum &
+Bass and specials), from the kit index — not from the mods list.
+Community and original kits are mods: they stay in the Mods tab, to
+download whenever wanted, and a song naming one still resolves — it
+downloads only its samples on demand, caches them for offline
+opening, and without network looks in the installed mods before
+falling back to Standard, with an on-screen notice. A new kit
+arrives on its own through the online index of the samples
+repository, without updating the app. A
 non-recrypted variant of the same
 name never takes the recrypted one's place. Choosing the same kit again retries
 a failed load or download. Switching from a loaded kit to an absent one
