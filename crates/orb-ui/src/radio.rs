@@ -350,6 +350,27 @@ impl BrowserBase {
     }
 }
 
+/// Whether a row's lowercased title+path matches the browser search
+/// (already lowercased): plain text is a substring, and a token with a
+/// leading `-` excludes — `-method -meho` lists everything but those
+/// artists, `acid -method` keeps the acid songs without them. A lone
+/// `-` is ignored, so typing the minus never empties the list.
+fn search_matches(haystack: &str, query: &str) -> bool {
+    let mut positive: Vec<&str> = Vec::new();
+    for token in query.split_whitespace() {
+        match token.strip_prefix('-') {
+            Some("") => {}
+            Some(excluded) => {
+                if haystack.contains(excluded) {
+                    return false;
+                }
+            }
+            None => positive.push(token),
+        }
+    }
+    positive.is_empty() || haystack.contains(&positive.join(" "))
+}
+
 /// One built state of the collection browser's list.
 struct BrowserCache {
     key: (String, Option<String>, u64, usize),
@@ -729,7 +750,7 @@ impl crate::app::App {
                 .iter()
                 .filter(|r| {
                     key.1.as_ref().is_none_or(|st| &r.style == st)
-                        && (query.is_empty() || r.haystack.contains(&query))
+                        && search_matches(&r.haystack, &query)
                 })
                 .cloned()
                 .collect();
@@ -771,7 +792,7 @@ impl crate::app::App {
                 ui.add(
                     egui::TextEdit::singleline(&mut self.radio.browser_search)
                         .desired_width(f32::INFINITY)
-                        .hint_text("song name or folder"),
+                        .hint_text("name or folder; -term excludes (e.g. -method)"),
                 );
                 ui.add_space(4.0);
                 egui::ComboBox::from_label("Style")
@@ -1119,6 +1140,22 @@ mod tests {
         assert!(base.rows[0].haystack.contains("minha música"));
         assert!(base.rows[0].haystack.contains("songs/acid/"));
         assert_eq!(base.styles, vec![("Acid".to_string(), 1)]);
+    }
+
+    #[test]
+    fn the_browser_search_excludes_minus_terms() {
+        let method = "detroit songs/techno/methodinthemadness-detroit.rbs";
+        let meho = "bass songs/techno/meho-bass.rbs";
+        let other = "acid rain songs/acid/acid rain.rbs";
+        assert!(search_matches(other, "acid rain"));
+        assert!(search_matches(method, ""));
+        let q = "-method -meho";
+        assert!(!search_matches(method, q));
+        assert!(!search_matches(meho, q));
+        assert!(search_matches(other, q));
+        assert!(search_matches(other, "acid -method"));
+        assert!(!search_matches(method, "detroit -method"));
+        assert!(search_matches(other, "-"));
     }
 
     #[test]

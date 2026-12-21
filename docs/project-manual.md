@@ -434,7 +434,9 @@ catalog by itself within about 15 minutes, with no app update; a new song
 in a style folder lists under that style at once. Closing and reopening
 the app fetches the fresh index. **File > Open from Collection...** lists the
 GitHub tracks with search and style filter; tapping one downloads only
-that track and its mod. With unsaved changes, opening from the
+that track and its mod. In the search, a term with a leading `-`
+excludes: `-method -meho` lists everything but those artists, and
+`acid -method` keeps the acid songs without them. With unsaved changes, opening from the
 collection asks **Save / Discard / Cancel** like File > Open — never an
 error telling you to save first: Save writes and then opens the chosen
 track, Discard opens it at once, Cancel stays on the current song. In portrait on a phone the window fits the
