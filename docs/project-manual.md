@@ -51,10 +51,10 @@ cream-gray pattern. The 707 row is identical in both modern skins, step buttons 
 303 rows wear the ORB face (ORB-338X/Minikod fork): in Classic Modern on
 the Classic plate, same background color; in Modern wide, keeping the
 Modern identity colors. There is no standalone ORB theme.
-Themes (View): three — **Classic** in Danubio's (deenbee/OpenRB-F38,
+Themes (View): four — **Classic** in Danubio's (deenbee/OpenRB-F38,
 GPL-3.0) style and palettes (the old Classic is out; no 707 row),
-**Classic Modern** and **Modern** (cream) ours, same geometry and
-controls under any finish. His finish axes combine with all three:
+**Classic Modern**, **Modern** (cream) and **Modern Grafite**
+(graphite) ours, same geometry and controls under any finish. His finish axes combine with all three:
 **Grain Tone** (Classic, Purple, Pink, Brown, Green, Gray, Black,
 Custom hue 0–360°) on the plates, **Wood Border** (Original, Oak,
 Walnut, Cherry, Ebony) on the cheeks and **Desk Texture** around the
@@ -62,7 +62,13 @@ rack; choices saved in settings (`grain_tone`/`grain_hue`/`wood_border`/
 `desk_texture`), never in the .rbs. Credit in About.
 Dialogs and windows open centered on screen and constrained to it.
 The panel is vector artwork and scales to any window size. Status and error messages are
-floating overlays: they never move or resize the skin.
+floating overlays: they never move or resize the skin, and they stay
+contained on narrow screens (a long word, path or URL wraps). The
+error banner's Copy/Close buttons consume the click, so the control
+underneath is never triggered along with them. Double-tap focus
+works on the Modern/Modern Grafite skins; on the others it shows a
+status notice instead of doing nothing silently. About links the
+repository, the web app and the operation manual (Portuguese).
 
 ## 3. Songs, mods and compatibility
 
