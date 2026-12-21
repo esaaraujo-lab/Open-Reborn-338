@@ -87,7 +87,14 @@ repository, the web app and the operation manual (Portuguese).
   another on the 909, the file carries each kit's half, mastered per voice —
   never a single mod on both machines — and comes out with the chosen
   mastering (style + rack + character, machine/voice strips and bitcrusher),
-  never unmastered. In the VST3, the DAW bounce already renders the live
+  never unmastered. The export dialog opens with the track's automatic name
+  (the song's name with the format's extension — switching the format swaps
+  the extension; the same holds for Export Standard .rbs and Convert to MIDI
+  in the plugin). During the export, the status line shows each step's
+  percentage on desktop, APK and web — "Exporting name.flac ... N%" while
+  rendering, "Encoding name.flac ... N%" while encoding (FLAC is the slow
+  step) and "Writing name.flac ... N%" while writing the file — floating
+  over the skin, never moving it. In the VST3, the DAW bounce already renders the live
   engine with the same composed kits and the same chain.
 
 ## 4. The apps
