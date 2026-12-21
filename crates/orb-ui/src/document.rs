@@ -805,9 +805,9 @@ mod tests {
         assert_eq!(slot.target_for(serial, Path::new("/Songs/Other.rbs")), None);
     }
 
-    /// C-05: MBUS/BCSH/MSTR/VSTR adulterados (NaN, extremo) entram
-    /// sanitizados — clamp na fronteira, nunca valor cru no DSP.
-    /// Sem chunk, os defaults (corpus sem chunk byte-idêntico).
+    /// C-05: tampered MBUS/BCSH/MSTR/VSTR (NaN, extreme) enter
+    /// sanitized — clamped at the boundary, never raw into the DSP.
+    /// No chunk, the defaults (chunk-less corpus byte-identical).
     #[test]
     fn chunks_adulterados_entram_sanitizados() {
         let mb = orb_engine::mastering::MasterBusSettings {
@@ -819,8 +819,8 @@ mod tests {
         chunk.lim_input_db = 1e30;
         chunk.glue_ratio = f32::INFINITY;
         let got = master_bus_of(Some(&chunk));
-        assert_eq!(got.lim_ceiling_club_db, -12.0, "NaN cai no piso");
-        assert_eq!(got.lim_input_db, 24.0, "extremo clampa no teto");
+        assert_eq!(got.lim_ceiling_club_db, -12.0, "NaN falls to the floor");
+        assert_eq!(got.lim_input_db, 24.0, "extreme clamps to the ceiling");
         assert_eq!(got.glue_ratio, 20.0);
         assert_eq!(
             master_bus_of(None),
@@ -848,7 +848,7 @@ mod tests {
         let got = channel_strip_of(&strip);
         assert_eq!(got.comp_ratio, 1.0);
         assert_eq!(got.sat_mix, 1.0);
-        // MSTR/VSTR passam pelo mesmo channel_strip_of
+        // MSTR/VSTR go through the same channel_strip_of
         let mstr = rbs::Mstr {
             strips: std::array::from_fn(|_| strip.clone()),
         };

@@ -350,7 +350,7 @@ impl App {
                     );
                     self.master_bus.preset = orb_engine::mastering::MasterPreset::None;
                     // adoção sanitiza (C-05): nem o caráter reaplicado
-                    // nem strip extremo chegam crus ao DSP
+                    // nor an extreme strip reach the DSP raw
                     self.master_bus.sanitize();
                     if let Some(mut ms) = got.machine_strips {
                         ms.sanitize();

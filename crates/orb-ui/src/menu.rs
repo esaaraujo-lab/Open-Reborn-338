@@ -4430,7 +4430,7 @@ impl App {
                 // themes (Elton 22:10): Classic in Danubio's
                 // style/palettes, our Classic Modern, Modern (the cream)
                 // and Modern Grafite (the graphite alternative, reachable
-                // here and not only via ?skin=grafite-premium — auditoria
+                // here and not only via ?skin=grafite-premium — audit
                 // 20/12, B2); the same finish axes combine with all
                 for (text, t) in [
                     ("Classic", Theme::DeenbeeClassic),

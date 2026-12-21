@@ -54,7 +54,7 @@ pub struct BannerOutcome {
 /// area itself stays non-interactive, or it would block the whole panel
 /// below. The action is checked in [`banner_click`].
 pub fn draw_banner(ui: &mut Ui, message: &str, queued: usize) -> BannerOutcome {
-    // click-through: nenhum widget aqui sente clique (ver overlay)
+    // click-through: no widget here feels a click (see overlay)
     ui.style_mut().interaction.selectable_labels = false;
     let mut out = BannerOutcome::default();
     let frame = Frame::new()
@@ -136,12 +136,12 @@ pub fn banner_click(ctx: &Context, outcome: &BannerOutcome, message: &str) -> bo
     false
 }
 
-/// Overlay interativo só sobre Copiar/Fechar (B3): um widget
-/// `click_and_drag` do tamanho exato de cada botão, em camada Middle,
-/// para o clique/drag no botão ser consumido e não acionar o controle
-/// da skin embaixo. Fora dos botões nada muda: o banner continua
-/// click-through. `salt` separa superfícies no mesmo contexto
-/// (standalone/plugin x Live PA).
+/// Interactive overlay only over Copy/Close (B3): a `click_and_drag`
+/// widget the exact size of each button, in the Middle layer, so the
+/// click/drag on the button is consumed and does not trigger the skin
+/// control below. Outside the buttons nothing changes: the banner
+/// stays click-through. `salt` separates surfaces in the same context
+/// (standalone/plugin vs Live PA).
 pub fn consume_banner_buttons(ctx: &Context, outcome: &BannerOutcome, salt: &str) {
     for (name, rect) in [("copy", outcome.copy), ("close", outcome.close)] {
         if let Some(rect) = rect {
@@ -283,7 +283,7 @@ impl App {
         let queued = self.errors.len() - 1;
         let content = ctx.content_rect();
         let top = content.min.y + if self.menu { MENU_H } else { 0.0 } + 8.0;
-        // contido na tela mesmo estreita: sem piso de 120 (B4)
+        // contained on screen even when narrow: no 120 floor (B4)
         let width = (content.width() - 24.0).clamp(40.0, content.width().max(40.0));
         let area = egui::Area::new(Id::unique("orb_error_banner"))
             .order(Order::Middle)

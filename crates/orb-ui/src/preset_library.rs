@@ -246,7 +246,7 @@ pub fn parse_preset(name: &str, bytes: &[u8]) -> Result<PresetDownload, String> 
     if !finite {
         return Err(format!("preset {name}: non-finite value"));
     }
-    // fronteira (C-05): extremo finito também clampa, bus e strips —
+    // boundary (C-05): a finite extreme also clamps, bus and strips —
     // nada fora da faixa é aplicado ao DSP
     master_bus.sanitize();
     if let Some(ms) = &mut machine_strips {
@@ -824,8 +824,8 @@ mod tests {
         assert!(parse_preset("x", b"not json").is_err());
     }
 
-    /// C-05: preset online com valor extremo (bus e strips) entra
-    /// clampado na leitura, não cru no DSP.
+    /// C-05: an online preset with extreme values (bus and strips)
+    /// enters clamped on read, not raw into the DSP.
     #[test]
     fn parse_preset_clampa_extremo_do_bus_e_dos_strips() {
         let mb = MasterBusSettings {
@@ -839,14 +839,14 @@ mod tests {
         let body = serde_json::json!({
             "format": "reborn-mastering-preset",
             "version": 1,
-            "id": "extremo-01",
-            "name": "Extremo",
+            "id": "extreme-01",
+            "name": "Extreme",
             "style": "hard-techno",
             "master_bus": mb,
             "machine_strips": ms,
         })
         .to_string();
-        let got = parse_preset("Extremo", body.as_bytes()).unwrap();
+        let got = parse_preset("Extreme", body.as_bytes()).unwrap();
         assert_eq!(got.master_bus.lim_input_db, 24.0);
         assert_eq!(got.master_bus.glue_ratio, 20.0);
         let strip = got.machine_strips.unwrap().strips[0];
