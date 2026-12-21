@@ -261,6 +261,9 @@ already works this way: sample-by-sample kits from GitHub with a
 cache (disk/Cache API), downloaded once and kept.
 With no published pack or a failed download, it falls back to the
 local/downloaded mod and then to Standard with a warning, as before.
+On the web, opening a collection song whose kit has a pack never
+reads the collection `.rbm` (fix 21/12): the built-in kit plays
+while the pack downloads sample by sample, with no unread-mod error.
 Export never silently delivers Standard instead of a chosen pack:
 a pending or failed pack names the kit and stops the export.
 
