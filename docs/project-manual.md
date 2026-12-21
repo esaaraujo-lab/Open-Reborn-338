@@ -414,7 +414,10 @@ pick and download run off the UI thread with elapsed time and the 60 s
 limit in the status line. **File > Download songs by style...** lists
 the styles in the GitHub collection index and downloads the checked
 `.rbs` songs into the Songs folder with SHA-256 verification (cached,
-nothing downloads twice). **File > Open from Collection...** lists the
+nothing downloads twice). A new song or mod in the collection reaches the
+catalog by itself within about 15 minutes, with no app update; a new song
+in a style folder lists under that style at once. Closing and reopening
+the app fetches the fresh index. **File > Open from Collection...** lists the
 GitHub tracks with search and style filter; tapping one downloads only
 that track and its mod. With unsaved changes, opening from the
 collection asks **Save / Discard / Cancel** like File > Open — never an
