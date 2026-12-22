@@ -124,7 +124,7 @@ Mapping, MIDI Learn, live playing. This is where keyboards and controllers conne
 **Desktop self-update (complete package, 2026-12-18):** on startup,
 every 6 h of session and 30 min after a check that failed on the
 network, it checks `update.json` at the root of this repository
-(jsDelivr, raw fallback, with retries); when a version newer than the
+(raw GitHub first — a branch index must not come from jsDelivr's up-to-12h cache —, jsDelivr fallback, with retries); when a version newer than the
 build's (`YYYY.MMDD.HHMM`) exists, a centered "Update available" prompt
 (PT/EN by device language) appears. "Later" silences that version for
 the session (a still newer one prompts again). "Download now" downloads
@@ -177,7 +177,7 @@ to focus it. The browser version at `/live/` plays both instances but has no MID
 is unavailable there); use the native app for controllers and keyboards, where the focused
 instrument per side switches from the controller or by touch.
 In the MIDI panel, below the connected-device scanner, the **controller
-library** lists every map in the GitHub index (206; jsDelivr first, raw
+library** lists every map in the GitHub index (206; raw first, being a branch index, jsDelivr
 fallback, retries and an on-disk cache for offline use) with search by
 name/manufacturer/model and, on each row, name, control count, confidence
 (verified/community/unverified), license and credit — the same list and
@@ -215,16 +215,24 @@ no new grain (change the wood and it follows), at the default finish too. The Pa
 and Mixer plates extend across the strip in their own plate art and
 color (following the theme), and Pattern, MIX and effects shift
 down aligned in every skin and app. In Classic, the DELAY step display sits in the plate's
-printed window, readable over the STEP label. The 808/909 kit list is the same in the webapp, the APK and the
-standalone and shows only our own kits (Black Tie, DnB, Hard Drum &
-Bass and specials), from the kit index — not from the mods list.
-Community and original kits are mods: they stay in the Mods tab, to
-download whenever wanted, and a song naming one still resolves — it
-downloads only its samples on demand, caches them for offline
-opening, and without network looks in the installed mods before
-falling back to Standard, with an on-screen notice. A new kit
-arrives on its own through the online index of the samples
-repository, without updating the app. A
+printed window, readable over the STEP label. The 808/909 kit list
+is the same in the webapp, the APK and the standalone, and shows
+only our kits (Black Tie, DnB, Hard Drum & Bass and Especial) from
+the kit index — not the mods list — plus the song's current kit so
+the bar names what plays. Community and original kits are mods:
+they stay in the Mods menu, downloadable when wanted; only our own
+mods leave the Mods menu, because they are the kits already, and
+every other mod — community, Propellerhead, third-party — stays
+there. A GLOB mod outside the collection never banners when the
+RKIT resolves on both machines (index pack or local mod): the
+banner is only for a machine neither pack nor mod resolves
+(gate E-KIT-11). A
+song naming a community kit still
+resolves — it downloads only that kit's samples on demand, caches
+them for offline opening, and without network looks in the installed
+mods before falling back to Standard, with an on-screen notice. A
+new kit or mod arrives on its own through the online index of the
+samples/mods repository, without updating the app. A
 non-recrypted variant of the same
 name never takes the recrypted one's place. Choosing the same kit again retries
 a failed load or download. Switching from a loaded kit to an absent one
@@ -265,9 +273,6 @@ already works this way: sample-by-sample kits from GitHub with a
 cache (disk/Cache API), downloaded once and kept.
 With no published pack or a failed download, it falls back to the
 local/downloaded mod and then to Standard with a warning, as before.
-On the web, opening a collection song whose kit has a pack never
-reads the collection `.rbm` (fix 21/12): the built-in kit plays
-while the pack downloads sample by sample, with no unread-mod error.
 Export never silently delivers Standard instead of a chosen pack:
 a pending or failed pack names the kit and stops the export.
 
@@ -301,7 +306,7 @@ and contained on screen, portrait or landscape, with or without a
 style filter: wide content wraps, never pushes the window off-screen
 cutting names. **Auto-update:** on startup, every 6 h of session and
 30 min after a check that failed on the network, the APK checks
-`android/update.json` (jsDelivr, raw fallback); a newer version shows
+`android/update.json` (raw first, jsDelivr fallback); a newer version shows
 an update prompt and the button opens the latest APK (the `apk-latest`
 release) for the system installer to confirm over the current one.
 Downloading the APK inside the app and handing the file to the
@@ -441,9 +446,7 @@ catalog by itself within about 15 minutes, with no app update; a new song
 in a style folder lists under that style at once. Closing and reopening
 the app fetches the fresh index. **File > Open from Collection...** lists the
 GitHub tracks with search and style filter; tapping one downloads only
-that track and its mod. In the search, a term with a leading `-`
-excludes: `-method -meho` lists everything but those artists, and
-`acid -method` keeps the acid songs without them. With unsaved changes, opening from the
+that track and its mod. With unsaved changes, opening from the
 collection asks **Save / Discard / Cancel** like File > Open — never an
 error telling you to save first: Save writes and then opens the chosen
 track, Discard opens it at once, Cancel stays on the current song. In portrait on a phone the window fits the
@@ -473,8 +476,11 @@ If the Windows app exits silently on an Intel GPU, set `WGPU_BACKEND=dx12`.
 - VST3 only — no AU (Logic), AAX (Pro Tools), LV2 or ReWire.
 - Mod panel art is drawn as-is; no higher-resolution theme sets.
 
-Collection downloads (song, mod, kit, preset, index) go through the
-jsDelivr CDN first with raw GitHub as fallback, two attempts on each with a
+Collection downloads (song, mod, kit, preset) at a fixed commit go through
+the jsDelivr CDN first with raw GitHub as fallback; branch indices and files
+(`main`: kits, presets, drum-kits, update) go raw first with jsDelivr as
+fallback — the CDN caches a branch for up to 12 h and a stale index hid a
+just-published kit (fixed 2026-12-21). Two attempts on each with a
 short pause when the network fails midway ("network error"): a large mod
 like INFERNALIZER.rbm (5.4 MB) is not lost to a transient failure, and the
 error only shows after every attempt. Bytes always check against the index
