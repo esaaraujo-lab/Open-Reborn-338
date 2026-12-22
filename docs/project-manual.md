@@ -223,7 +223,10 @@ the bar names what plays. Community and original kits are mods:
 they stay in the Mods menu, downloadable when wanted; only our own
 mods leave the Mods menu, because they are the kits already, and
 every other mod — community, Propellerhead, third-party — stays
-there. A
+there. A GLOB mod outside the collection never banners when the
+RKIT resolves on both machines (index pack or local mod): the
+banner is only for a machine neither pack nor mod resolves
+(gate E-KIT-11). A
 song naming a community kit still
 resolves — it downloads only that kit's samples on demand, caches
 them for offline opening, and without network looks in the installed
