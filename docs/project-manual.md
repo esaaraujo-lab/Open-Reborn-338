@@ -222,7 +222,10 @@ from a subfolder of the mods folder list at the end of the queue.
 Kits derived from community mods also stay out of the list
 (`listed: false` in the kit index): the list shows our kits
 (Black Tie, DnB, Hard Drum & Bass and specials), the original mods
-and locally installed ones. A song naming a community kit still
+and locally installed ones. Our own mods leave the mods list (they
+are the kits already); every other mod — community, Propellerhead,
+third-party — stays in the mods list, downloadable or on demand. A
+song naming a community kit still
 resolves — it downloads only that kit's samples on demand, caches
 them for offline opening, and without network looks in the installed
 mods before falling back to Standard, with an on-screen notice. A
