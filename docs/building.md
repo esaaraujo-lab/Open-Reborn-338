@@ -24,7 +24,7 @@ Every OS has an amd64 and an arm64 variant:
 A package is `OpenRB-338-<YYYY.MMDD.HHMM>-<target>.tar.gz|zip` holding a folder of the same
 name with `orb` (`orb.exe`), `orb-play` (`orb-play.exe`), `OpenRB-338` (`OpenRB-338.exe`), `LICENSE` and `README.txt`. The
 binaries are built with `--locked` and the `dist` profile (below).
-The Linux `.tar.gz` also holds `OpenRB-338.svg` (`assets/ui/app_icon.svg`) and `OpenRB-338.desktop`
+The Linux `.tar.gz` also holds `OpenRB-338.png` (`assets/app-icon.png`, the canonical phoenix) and `OpenRB-338.desktop`
 (task-178: the AppImage's entry, from `scripts/OpenRB-338.desktop.in`, with `@DIR@` in `Exec` and
 `Icon`); its `README.txt` has the one-line `sed` that installs the menu entry.
 
@@ -665,7 +665,7 @@ app is in `docs/ui_spec.md` section 26, how it is put together in `docs/web.md` 
   place: `-g` keeps the name section (panic stacks name the functions that survive inlining).
   The Pages workflow runs `scripts/binaryen.sh` in a step of its own, then `build-web.sh`.
 - **What it writes.** `dist/web/` (ignored by git, as all of `dist/`): `index.html` (from
-  `crates/orb-web/index.html`), `img/` (the landing page's `favicon.svg`, `favicon-32.png` and `apple-touch-icon.png`), `orb_worklet.wasm` (the
+  `crates/orb-web/index.html`), `img/` (the landing page's `icon-fenix.png`, `favicon-32.png` and `apple-touch-icon.png`, the phoenix), `orb_worklet.wasm` (the
   worklet's module) and `pkg/orb_web.js` + `pkg/orb_web_bg.wasm` (the page's module, through
   `wasm-bindgen --target web`). Every URL in the page is relative, so the folder works from any
   path: GitHub Pages serves the project site under `/OpenRB-338/`, and the deploy (task-175) puts
@@ -1251,7 +1251,7 @@ toolchain. The AppDir:
 |---|---|
 | `AppRun` | runs `usr/bin/OpenRB-338`; runs the bundled CLI when the AppImage is started through a symlink named `orb` or with `--orb` as the first argument; runs Live PA when started through a symlink named `live` or with `--live` as the first argument |
 | `OpenRB-338.desktop` (and `usr/share/applications/`) | `Name=OpenRB-338`, `Exec=OpenRB-338 %f`, `Categories=AudioVideo;Audio;Music;`, `StartupWMClass=OpenRB-338` (the app id the window sets, so Wayland and X11 shells match the window to the entry) |
-| `OpenRB-338.png`, `.DirIcon`, `usr/share/icons/hicolor/{16,32,64,128,256,512}.../apps/OpenRB-338.png` | `assets/ui/app_icon.svg` rendered by `ui-art iconset` |
+| `OpenRB-338.png`, `.DirIcon`, `usr/share/icons/hicolor/{16,32,64,128,256,512}.../apps/OpenRB-338.png` | `assets/app-icon.png` (the phoenix) rendered by `ui-art iconset` |
 | `usr/bin/OpenRB-338`, `usr/bin/orb`, `usr/bin/orb-play`, `usr/bin/live` | the four programs (RUNPATH `$ORIGIN/../lib`) |
 | `usr/lib/libxkbcommon.so.0`, `libxkbcommon-x11.so.0`, `libxcb-xkb.so.1` | the bundled X11 keyboard libraries (RUNPATH `$ORIGIN`), added by `appimage-pack.sh` |
 | `LICENSE`, `usr/share/doc/OpenRB-338/LICENSE` | GPL-3.0-only |
