@@ -10,7 +10,7 @@ see the [Standard MIDI Mapping](standard_midi_mapping.md) and the
 Open Reborn 338 is the open continuation of [OpenRB-338](https://github.com/pingw33n/OpenRB-338)
 by pingw33n, itself a reimplementation of Propellerhead's ReBirth RB-338 (1997): two TB-303
 bass lines, a TR-808 and a TR-909 in one rack, with mixer, delay, distortion, PCF and
-compressor. The continuation, by Black Tie (Elton Matic), adds the RBR 707 drum row and
+compressor. The continuation, by Black Tie, adds the RBR 707 drum row and
 sampler, three skins, the Live PA live-performance app, a VST3 suite (full rack + one-machine
 singles), live playing from keyboard and controllers, note streaming and MIDI export to a
 DAW, a catalog of 11,508 songs and 845 mods with style radio, and installers for macOS,
@@ -121,6 +121,7 @@ plugin without Save).
 ### Standalone (macOS / Windows / Linux)
 The full rack, three skins, catalog browsing, MIDI Clock master/slave, Standard MIDI
 Mapping, MIDI Learn, live playing. This is where keyboards and controllers connect.
+The app icon is the golden phoenix on a dark background that runs to every edge, with no white border, the same on every surface: the Android app, macOS (**OpenRB-338.app** in the DMG and the standalone; Finder, Dock and on launch), Windows, Linux, web/Live PA, the app window and About.
 **Desktop self-update (complete package, 2026-12-18):** on startup,
 every 6 h of session and 30 min after a check that failed on the
 network, it checks `update.json` at the root of this repository
@@ -487,8 +488,7 @@ error only shows after every attempt. Bytes always check against the index
 hash, wherever they came from. A 404 everywhere means the collection
 changed; reloading the page resolves it.
 
-**Golden rule — parity in everything, everywhere it fits** (Elton,
-15/12/2026): every function, fix and window behaves the same in standalone,
+**Parity in everything, everywhere it fits**: every function, fix and window behaves the same in standalone,
 web, Live PA, VST3 plugins and the Android APK wherever it fits; a fix in
 one is a fix in all, in the same phase, with the manual updated.
 
@@ -573,7 +573,7 @@ development repository, English here), before the deploy is reported done.
 ## 12. Credits
 
 OpenRB-338 by **pingw33n** (engine, UI, formats, original site, rb-songs/rb-mods
-collections); continuation by **Black Tie (Elton Matic)**; nice-plug and egui frameworks;
+collections); continuation by **Black Tie**; nice-plug and egui frameworks;
 Desk texture and Master Rack: concept by Danubio (deenbee/OpenRB-338-F38). Mixxx as behavioural reference (reimplemented, no code copied); DW-303 by mo0kid audited as
 reference only. Full credits in the [README](../README.md#credits). ReBirth RB-338 is a
 trademark of Reason Studios; this project is not affiliated with or endorsed by them or by
