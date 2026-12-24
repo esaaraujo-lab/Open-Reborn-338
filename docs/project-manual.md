@@ -239,7 +239,7 @@ a failed load or download. Switching from a loaded kit to an absent one
 applies the new kit as soon as its download lands, on both machines if
 both chose it; if the collection index fails, the queue is freed and
 choosing the kit again retries the download instead of staying stuck. Every playable mod kit is **voice-mastered**: playable mods were
-extracted and measured voice by voice (763 kits of 845 mods; 81 non-playable out), and the `drum-kits/index.json` index in
+extracted and measured voice by voice (814 kits in the index; community/original kits out of the list), and the `drum-kits/index.json` index in
 the samples repository carries gain/high-pass/drive per 808/909 voice; the
 selector loads the mastered kit (processed in memory, original file intact,
 303s untouched). A new index arrives on its own; offline the cache applies,
